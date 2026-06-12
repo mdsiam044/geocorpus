@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | GeoCorpus Geospatial Initiatives</title>
+    <meta name="description" content="Discover the mission, visionary statements, and structural leadership guiding the creation of accessible geographic technology platforms at GeoCorpus.">
+    
+    <meta property="og:title" content="About Us | GeoCorpus Geospatial Initiatives">
+    <meta property="og:description" content="Discover the mission, visions, and leadership structures propelling accessible mapping frameworks.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://geocorpus.com/about.html">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ══════════════════════════════════════
+           DESIGN TOKENS (From index.html)
+        ══════════════════════════════════════ */
+        :root {
+            --bg:          #f8fafc;
+            --bg-card:     #ffffff;
+            --bg-subtle:   #f1f5f9;
+            --text-1:      #0f172a;
+            --text-2:      #475569;
+            --text-3:      #64748b;
+            --teal:        #0f766e;
+            --teal-dark:   #115e59;
+            --teal-light:  #14b8a6;
+            --teal-glow:   rgba(20, 184, 166, 0.1);
+            --blue:        #2563eb;
+            --green:       #059669;
+            --border:      #e2e8f0;
+            --border-2:    #cbd5e1;
+            --shadow-xs:   0 1px 2px rgba(0,0,0,0.05);
+            --shadow-sm:   0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -2px rgba(0,0,0,0.05);
+            --shadow-md:   0 10px 15px -3px rgba(0,0,0,0.05), 0 4px 6px -4px rgba(0,0,0,0.05);
+            --shadow-lg:   0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1);
+            --r-sm: 8px;
+            --r:    16px;
+            --r-lg: 24px;
+            --ease: cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        html.dark {
+            --bg:          #0b1120;
+            --bg-card:     #111827;
+            --bg-subtle:   #1e293b;
+            --text-1:      #f8fafc;
+            --text-2:      #94a3b8;
+            --text-3:      #64748b;
+            --teal:        #0f766e;
+            --teal-dark:   #14b8a6;
+            --teal-light:  #5eead4;
+            --teal-glow:   rgba(45, 212, 191, 0.1);
+            --blue:        #3b82f6;
+            --green:       #10b981;
+            --border:      #1e293b;
+            --border-2:    #334155;
+            --shadow-xs:   0 1px 3px rgba(0,0,0,0.1);
+            --shadow-sm:   0 4px 6px -1px rgba(0,0,0,0.2);
+            --shadow-md:   0 10px 10px -5px rgba(0,0,0,0.1);
+            --shadow-lg:   0 20px 12px -10px rgba(0,0,0,0.12);
+        }
+
+        /* ══════════════════════════════════════
+           RESET & BASE
+        ══════════════════════════════════════ */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text-1);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        h1, h2, h3, h4 { 
+            font-weight: 700; 
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ══════════════════════════════════════
+           BUTTONS
+        ══════════════════════════════════════ */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: var(--r-sm);
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s var(--ease);
+        }
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 0.85rem;
+        }
+
+        .btn-primary {
+            background: var(--teal);
+            color: #fff;
+            box-shadow: var(--shadow-sm);
+        }
+        .btn-primary:hover { 
+            background: var(--teal-dark);
+            transform: translateY(-2px); 
+            box-shadow: var(--shadow-md); 
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-1);
+            border: 1.5px solid var(--border-2);
+        }
+        .btn-secondary:hover { 
+            border-color: var(--teal); 
+            color: var(--teal); 
+            background: var(--teal-glow); 
+            transform: translateY(-2px); 
+        }
+
+        .btn-white {
+            background: #fff;
+            color: var(--teal-dark);
+            box-shadow: var(--shadow-md);
+        }
+        .btn-white:hover { 
+            transform: translateY(-2px); 
+            box-shadow: var(--shadow-lg); 
+        }
+        
+        html.dark .btn-white {
+          color: var(--teal);
+          background: rgba(255, 255, 255, 0.92);
+        }
+        
+        .btn-ghost {
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            border: 1.5px solid rgba(255,255,255,0.3);
+        }
+        .btn-ghost:hover { 
+            background: rgba(255,255,255,0.2); 
+            transform: translateY(-2px); 
+        }
+
+        .btn-disabled {
+            background: var(--bg-subtle);
+            color: var(--text-3);
+            border: 1px solid var(--border);
+            cursor: not-allowed;
+        }
+
+        /* ══════════════════════════════════════
+           BADGES
+        ══════════════════════════════════════ */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border-radius: 50px;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+        }
+        .badge .dot {
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .badge-live {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--green);
+        }
+        .badge-live .dot {
+            background: var(--green);
+            animation: pulse-dot 1.5s ease-in-out infinite;
+        }
+        .badge-soon {
+            background: var(--bg-subtle);
+            color: var(--text-3);
+        }
+        .badge-soon .dot { background: var(--text-3); }
+
+        @keyframes pulse-dot {
+            0%,100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+            50%     { box-shadow: 0 0 0 4px rgba(16, 185, 129, 0); }
+        }
+
+        /* ══════════════════════════════════════
+           HEADER
+        ══════════════════════════════════════ */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(248, 250, 252, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+        html.dark header { background: rgba(11, 17, 32, 0.85); }
+        header.scrolled { box-shadow: var(--shadow-sm); }
+
+        .nav-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-1);
+            text-decoration: none;
+            letter-spacing: -0.02em;
+        }
+        .logo-icon {
+            width: 32px; height: 32px;
+            background: var(--teal);
+            border-radius: var(--r-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+        }
+
+        .nav-right { display: flex; align-items: center; gap: 8px; }
+        .nav-links { display: flex; list-style: none; gap: 4px; align-items: center; }
+        .nav-a {
+            display: block;
+            padding: 8px 14px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-2);
+            text-decoration: none;
+            border-radius: var(--r-sm);
+            transition: all 0.2s;
+        }
+        .nav-a:hover, .nav-a.active {
+            color: var(--teal);
+            background: var(--teal-glow);
+        }
+        html.dark .nav-a:hover, html.dark .nav-a.active {
+          color: var(--teal-light);
+          background: var(--teal-glow)
+        } 
+
+        .icon-btn, .menu-btn {
+            width: 40px; height: 40px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--r-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-2);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .icon-btn:hover, .menu-btn:hover { 
+            border-color: var(--teal); 
+            color: var(--teal); 
+        }
+        .menu-btn { display: none; }
+
+        .icon-14 { width:14px; height:14px; }
+        .icon-16 { width:16px; height:16px; }
+        .icon-18 { width:18px; height:18px; }
+        .icon-20 { width:20px; height:20px; }
+        .icon-24 { width:24px; height:24px; }
+
+        /* ══════════════════════════════════════
+           HERO
+        ══════════════════════════════════════ */
+        .hero {
+            position: relative;
+            padding: 100px 0 80px;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .hero-shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: float 20s infinite alternate ease-in-out;
+        }
+        .shape-1 { width: 400px; height: 400px; background: var(--teal-light); top: -150px; left: -100px; }
+        .shape-2 { width: 500px; height: 500px; background: var(--blue); bottom: -200px; right: -150px; animation-delay: -5s; opacity: 0.25; }
+        .shape-3 { width: 300px; height: 300px; background: var(--teal); top: 30%; left: 60%; animation-delay: -10s; opacity: 0.2; }
+
+        @keyframes float {
+            0%   { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, 50px) scale(1.1); }
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-2);
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 6px 16px;
+            border-radius: 50px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-sm);
+        }
+        .hero-tag svg { color: var(--teal); }
+
+        .hero-title-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 24px;
+            min-height: 1.2em; 
+        }
+        
+        .typing-text {
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: var(--text-1);
+            display: inline-block;
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 3px solid transparent;
+            width: 0;
+            animation: 
+                typing 2s steps(30, end) forwards 0.2s,
+                blink-caret 0.8s step-end 4 forwards 0.2s;
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: var(--teal); }
+        }
+
+        .hero-lead {
+            font-size: 1.125rem;
+            color: var(--text-2);
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+        }
+
+        .hero-ctas {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        /* ══════════════════════════════════════
+           SECTION PRIMITIVES
+        ══════════════════════════════════════ */
+        .sec { padding: 80px 0; }
+        .sec-alt {
+            background: var(--bg-card);
+            margin: -20px 0 0 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .sec-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+        .eyebrow {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--teal);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 12px;
+        }
+        .sec-header h2 {
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
+            margin-bottom: 16px;
+        }
+        .sec-header p {
+            color: var(--text-2);
+            max-width: 560px;
+            margin: 0 auto;
+            font-size: 1rem;
+        }
+
+        /* ══════════════════════════════════════
+           TOOL CARDS (Reused for Leadership Grid)
+        ══════════════════════════════════════ */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+        .tools-grid:last-child { margin-bottom: 0; }
+
+        .tool-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--r);
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            box-shadow: var(--shadow-xs);
+            transition: all 0.3s var(--ease);
+        }
+        html.dark .tool-card {
+          border-color: var(--teal);
+        }
+        .tool-card:hover { 
+            transform: translateY(-4px); 
+            box-shadow: var(--shadow-md); 
+            border-color: var(--border-2);
+        }
+        .tool-card.is-live {
+            border-color: var(--teal-light);
+            background: linear-gradient(to bottom right, var(--bg-card), var(--teal-glow));
+        }
+
+        .tool-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        .tool-icon {
+            width: 48px; height: 48px;
+            border-radius: var(--r-sm);
+            background: var(--bg-subtle);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-1);
+        }
+        .tool-card.is-live .tool-icon {
+            background: var(--teal);
+            color: #fff;
+            border-color: var(--teal);
+        }
+
+        .tool-body { flex: 1; }
+        .tool-body h3 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+        .tool-body p { 
+            font-size: 0.9rem; 
+            color: var(--text-2); 
+            line-height: 1.6; 
+        }
+
+        /* ══════════════════════════════════════
+           MISSION (Grid Logic)
+        ══════════════════════════════════════ */
+        .why-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .why-dark {
+            background: var(--teal-dark);
+            background-image: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+            color: #fff;
+            border-radius: var(--r-lg);
+            padding: 48px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+        .why-dark::after {
+            content: '';
+            position: absolute;
+            width: 300px; height: 300px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+            top: -100px; right: -100px;
+            pointer-events: none;
+        }
+        
+        .why-dark h3 { font-size: 1.5rem; margin-bottom: 16px; position: relative; z-index: 1; }
+        .why-dark p { opacity: 0.9; font-size: 1rem; margin-bottom: 24px; position: relative; z-index: 1; }
+        
+        .why-check {
+            display: flex; align-items: center; gap: 12px; font-size: 0.95rem; font-weight: 500;
+            margin: 10px 0px;
+        }
+
+        .why-light {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--r-lg);
+            padding: 48px;
+            box-shadow: var(--shadow-xs);
+        }
+        
+        .mission-btn {
+          margin: 20px 0 0 0;
+        }
+        .why-light h3 { font-size: 1.5rem; margin-bottom: 16px; }
+        .why-light p { color: var(--text-2); font-size: 1rem; margin-bottom: 16px; }
+        html.dark .why-light {
+          border-color: var(--teal) !important;
+        }
+
+        /* ══════════════════════════════════════
+           CTA SECTION
+        ══════════════════════════════════════ */
+        .cta-sec {
+            position: relative;
+            padding: 80px 0;
+            background: var(--teal-dark);
+            background-image: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+            text-align: center;
+        }
+        .cta-sec h2 {
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
+            color: #fff;
+            margin-bottom: 16px;
+        }
+        .cta-sec p {
+            color: rgba(255,255,255,0.85);
+            max-width: 500px;
+            margin: 0 auto 32px;
+            font-size: 1rem;
+        }
+
+        /* ══════════════════════════════════════
+           FOOTER
+        ══════════════════════════════════════ */
+        footer {
+            background: var(--bg-card);
+            border-top: 1px solid var(--border);
+            padding: 52px 0 32px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 48px;
+            background: var(--bg-card);
+        }
+        
+        .footer-desc {
+            color: var(--text-2);
+            font-size: 0.9rem;
+            margin-top: 16px;
+            max-width: 320px;
+        }
+        .footer-h {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-1);
+            margin-bottom: 10px;
+        }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a {
+            color: var(--text-2);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+        .footer-links a:hover { color: var(--teal); }
+
+        .footer-bottom {
+            border-top: 1px solid var(--border);
+            padding-top: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            color: var(--text-3);
+            font-size: 0.85rem;
+        }
+
+        .new { padding: 40px 20px !important; }
+
+        /* Theme Icon Toggling */
+        html.dark .icon-moon { display: none; }
+        html:not(.dark) .icon-sun { display: none; }
+
+        /* Mobile Menu Icon Toggling */
+        #nav-links.open ~ #menu-btn .icon-menu,
+        #menu-btn .icon-close { display: none; }
+        .open .icon-close { display: block !important; }
+        .open .icon-menu { display: none !important; }
+
+        /* ══════════════════════════════════════
+           RESPONSIVE REFINEMENTS
+        ══════════════════════════════════════ */
+        @media (min-width: 900px) {
+          .footer-grid {
+            border: 1px solid rgba(15, 118, 110, 0.6);
+            border-radius: var(--r);
+            padding: 20px 20px;
+          }
+        }
+        
+        @media (max-width: 860px) {
+            .why-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .sec { padding: 56px 0; }
+            .hero { padding: 64px 0 48px; }
+            
+            /* Mobile Nav */
+            .menu-btn { display: flex; }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px; left: 0; right: 0;
+                background: var(--bg-card);
+                flex-direction: column;
+                padding: 16px;
+                border-bottom: 1px solid var(--border);
+                box-shadow: var(--shadow-md);
+            }
+            .nav-links.open { display: flex; }
+            .nav-links li { width: 100%; }
+            .nav-a { padding: 12px 16px; }
+
+            .why-dark, .why-light { padding: 32px 24px; }
+            .tool-card { padding: 24px; }
+            
+            .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+            .footer-bottom { flex-direction: column; text-align: center; }
+        }
+
+        @media (max-width: 480px) {
+            .hero-ctas { flex-direction: column; width: 100%; }
+            .hero-ctas .btn { width: 100%; justify-content: center; }
+        }
+
+
+.container-padding {
+    padding-left: 24px;
+    padding-right: 24px;
+    margin-top: -20px;
+}
+
+
+.back-to-top {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            width: 44px; height: 44px;
+            background: var(--teal);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            cursor: pointer;
+            box-shadow: var(--shadow-md);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(8px);
+            transition: all 0.3s var(--ease);
+            z-index: 99;
+        }
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .back-to-top:hover {
+            background: var(--teal-dark);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+    </style>
+</head>
+<body>
+
+<header id="site-header">
+    <div class="container nav-wrap">
+        <a href="/" class="logo">
+          <!--
+            <div class="logo-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-globe-icon lucide-globe"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+            </div>
+          -->
+            <b style="color: var(--teal);">Geo<b style="color: var(--text-1)">Corpus</b></b>
+        </a>
+
+        <div class="nav-right">
+            <ul class="nav-links" id="nav-links">
+                <li><a href="/" class="nav-a">Home</a></li>
+                <li><a href="/tools/index.html" class="nav-a">Tools</a></li>
+                <li><a href="/about.html" class="nav-a active">About</a></li>
+                <li><a href="/contact.html" class="nav-a">Contact</a></li>
+                
+            </ul>
+            <button class="icon-btn" id="theme-btn" aria-label="Toggle Theme">
+                <svg id="theme-icon-sun" class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                <svg id="theme-icon-moon" class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            </button>
+
+            <button class="menu-btn" id="menu-btn" aria-label="Toggle Menu">
+                <svg class="icon-menu" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+                <svg class="icon-close" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="M6 6l12 12"/></svg>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- MISSION & VISION ARCHITECTURE -->
+    <section class="sec sec-alt">
+        <div class="container">
+            <div class="sec-header" style="margin-top: 20px;">
+                <h2>Our Purpose</h2>
+            </div>
+            <div class="why-grid">
+                <div class="why-light">
+                    <h3 style="display: flex; align-items: center; gap: 12px;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--teal);"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                        Mission
+                    </h3>
+                    <p>We build practical geospatial tools that help people measure, analyze, visualize, and understand geographic data through simple web-based applications.</p>
+                </div>
+                <div class="why-dark">
+                    <h3 style="display: flex; align-items: center; gap: 12px;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: #fff;"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0a1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0z"/><circle cx="12" cy="12" r="3"/></svg>
+                        Vision
+                    </h3>
+                    <p>To create a trusted geospatial platform that supports mapping, land management, environmental analysis, and spatial decision making worldwide.</p>
+                    
+                    <div class="why-check">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-zap-icon"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
+                        <span>Empowering global decisions</span>
+                    </div>
+                    <div class="why-check">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin-icon"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+                        <span>Democratize geographic data</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NARRATIVE SECTION -->
+    <section class="sec container">
+        <div class="why-grid container-padding">
+            <div class="why-light">
+                <h3 style="margin-bottom: 15px;">Why GeoCorpus Exists</h3>
+                <p style="margin-bottom: 24px; font-size: 1.05rem;">Geographic data is often difficult to access, understand, and work with. GeoCorpus simplifies that process by providing straightforward tools that make spatial information more useful and accessible.</p>
+            </div>
+            
+            <div class="why-light">
+                <h3>What We Build</h3>
+                <ul style="list-style: none; margin-top: 32px; display: flex; flex-direction: column; gap: 20px;">
+                    <li style="display: flex; align-items: center; gap: 16px; font-weight: 500;">
+                        <div class="tool-icon" style="width: 40px; height: 40px; border-radius: 50%; color: var(--teal); background: var(--teal-glow); border: none;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                        </div> 
+                        Browser based geospatial tools
+                    </li>
+                    <li style="display: flex; align-items: center; gap: 16px; font-weight: 500;">
+                        <div class="tool-icon" style="width: 40px; height: 40px; border-radius: 50%; color: var(--teal); background: var(--teal-glow); border: none;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                        </div> 
+                        Spatial analysis applications
+                    </li>
+                    <li style="display: flex; align-items: center; gap: 16px; font-weight: 500;">
+                        <div class="tool-icon" style="width: 40px; height: 40px; border-radius: 50%; color: var(--teal); background: var(--teal-glow); border: none;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                        </div> 
+                        Geographic data resources
+                    </li>
+                    <li style="display: flex; align-items: center; gap: 16px; font-weight: 500;">
+                        <div class="tool-icon" style="width: 40px; height: 40px; border-radius: 50%; color: var(--teal); background: var(--teal-glow); border: none;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                        </div> 
+                        Future GeoAI-powered solutions
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- LEADERSHIP STRUCTURES -->
+    <section id="leadership" class="sec sec-alt">
+        <div class="container">
+            <div class="sec-header">
+                <h2>Leadership</h2>
+            </div>
+
+            <div class="tools-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));">
+                
+                <div class="tool-card is-live">
+                    <div class="tool-header">
+                        <div class="tool-icon" style="border-radius: var(--r); font-weight: 800; font-size: 1.25rem;">SB</div>
+                        <span class="badge badge-live"><span class="dot"></span>Founder</span>
+                    </div>
+                    <div class="tool-body">
+                        <h3 style="font-size: 1.25rem; margin-bottom: 16px;">Siam Bhuiyan</h3>
+                        <p style="margin-bottom: 12px;">Geography and Environmental Science student focused on GIS, geospatial technology, environmental analytics, and software development. GeoCorpus was founded to make geographic tools more accessible and practical for everyday use.</p>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <div class="tool-icon" style="border-radius: var(--r); font-weight: 800; font-size: 1.25rem;">ON</div>
+                        <span class="badge badge-soon">Advisor</span>
+                    </div>
+                    <div class="tool-body">
+                        <h3 style="font-size: 1.25rem; margin-bottom: 16px;">Omar Nazrul</h3>
+                        <p>Provides strategic guidance, feedback, and support for product development and long-term platform growth.</p>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="cta-sec">
+        <div class="container">
+            <h2>Experience GeoCorpus</h2>
+            <div class="hero-ctas">
+                <a href="/tools/index.html" class="btn btn-white" style="margin-bottom: 5px;">
+                    Browse Tools <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </a>
+                <a href="/contact.html" class="btn btn-ghost" style="margin-bottom: 5px;">
+                    Get in Touch! <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
+                </a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <a href="/" class="logo">
+                    <div class="logo-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-globe-icon lucide-globe"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                    </div>
+                    GeoCorpus
+                </a>
+                <p class="footer-desc">Transforming geographic data into practical insights through accessible, modern web tools.</p>
+            </div>
+            <div>
+                <h4 class="footer-h">Navigate</h4>
+                <ul class="footer-links">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/tools/index.html">Tools</a></li>
+                    <li><a href="/about.html">About</a></li>
+                    <li><a href="/contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-h">Legal</h4>
+                <ul class="footer-links">
+                    <li><a href="/privacy.html">Privacy Policy</a></li>
+                    <li><a href="/terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 GeoCorpus. All rights reserved.</span>
+            <span>Developed by Siam Bhuiyan</span>
+        </div>
+    </div>
+</footer>
+
+
+<button class="back-to-top" id="back-to-top" aria-label="Back to Top">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+</button>
+
+
+<script>
+/* Theme Toggle */
+const themBtn = document.getElementById('theme-btn');
+
+function applyTheme(t) {
+  const isDark = t === 'dark';
+  document.documentElement.classList.toggle('dark', isDark);
+  localStorage.setItem('geo-theme', t);
+}
+
+// Initial Theme Loader
+(function () {
+  const saved = localStorage.getItem('geo-theme');
+  applyTheme(saved || 'light');
+})();
+
+themBtn.addEventListener('click', () => {
+  const nextTheme = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+  applyTheme(nextTheme);
+});
+
+/* Mobile Menu */
+const menuBtn  = document.getElementById('menu-btn');
+const navLinks = document.getElementById('nav-links');
+
+menuBtn.addEventListener('click', () => {
+  const isOpen = navLinks.classList.toggle('open');
+  menuBtn.classList.toggle('open', isOpen); 
+});
+
+document.addEventListener('click', e => {
+  if (!menuBtn.contains(e.target) && !navLinks.contains(e.target)) {
+    navLinks.classList.remove('open');
+    menuBtn.classList.remove('open');
+  }
+});
+
+/* Header Shadow on Scroll */
+const header = document.getElementById('site-header');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 8);
+}, { passive: true });
+
+
+
+const btt = document.getElementById('back-to-top');
+window.addEventListener('scroll', () => { 
+    window.scrollY > 400 ? btt.classList.add('visible') : btt.classList.remove('visible'); 
+}, { passive: true });
+
+btt.addEventListener('click', () => { 
+    window.scrollTo({ top: 0, behavior: 'smooth' }); 
+});
+
+</script>
+</body>
+</html>

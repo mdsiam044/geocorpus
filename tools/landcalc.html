@@ -1,0 +1,2636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LandCalc — Bangladesh Land Calculator</title>
+  <meta name="description" content="Free Bangladesh land unit converter. Convert Katha, Bigha, Kani, Decimal, Acre, Kranti, Til and more." />
+  <meta property="og:title" content="LandCalc — Bangladesh Land Calculator" />
+  <meta property="og:type" content="website" />
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f766e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='18' height='18' rx='2' ry='2'/><line x1='3' y1='9' x2='21' y2='9'/><line x1='9' y1='21' x2='9' y2='9'/></svg>" />
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@100..900&display=swap" rel="stylesheet">
+  <style>
+
+    /* ══════════════════════════════════════
+       DESIGN TOKENS (Merged with index.html)
+    ══════════════════════════════════════ */
+    :root {
+      --teal:        #0f766e;
+      --teal-dark:   #115e59;
+      --teal-light:  #14b8a6;
+      --teal-glow:   rgba(20, 184, 166, 0.1);
+      
+      --bntext: Noto Sans Bengali;
+      --primary: var(--teal);
+      --primary-dark: var(--teal-dark);
+      --primary-mid: var(--teal-light);
+      --primary-light: var(--teal-glow);
+      --accent: #2563eb;
+      --accent-light: #eff6ff;
+
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --text-mid: #475569;
+      --text-light: #64748b;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --success: #059669;
+      
+      --shadow: 0 1px 2px rgba(0,0,0,0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -2px rgba(0,0,0,0.05);
+      --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.05), 0 4px 6px -4px rgba(0,0,0,0.05);
+      --shadow-lg2: 0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1);
+      
+      --ease: cubic-bezier(0.4, 0, 0.2, 1);
+      --r: 16px;
+      --r-sm: 8px;
+      
+      --cat-bigha:  #0f766e;
+      --cat-kani:   #b45309;
+      --cat-survey: #6d28d9;
+      --cat-intl:   #2563eb;
+    }
+    
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', var(--bntext), sans-serif;
+      background: var(--bg);
+      background-image: radial-gradient(circle, #e2e8f0 1px, transparent 1px);
+      background-size: 22px 22px;
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    
+    /* ── ICONS ── */
+    .icon { width: 1.1em; height: 1.1em; vertical-align: text-bottom; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* ── HEADER ── */
+    .app-header {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 55%, var(--primary-mid) 100%);
+      color: #fff;
+      padding: 0 20px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+    .header-inner { width: 100%; max-width: 960px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .app-brand { display: flex; align-items: center; gap: 10px; }
+    .app-logo { font-size: 1.6rem; line-height: 1; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.2)); }
+    .app-meta { display: flex; flex-direction: column; justify-content: center; }
+    .app-name { font-size: 1.4rem; font-weight: 800; font-family: var(--bntext), sans-serif; letter-spacing: -0.3px; line-height: 1.1; }
+    .app-subtitle { font-size: 0.7rem; opacity: 0.85; font-weight: 500; letter-spacing: 0.3px; line-height: 1; margin-top: 2px;}
+    .header-actions { display: flex; gap: 8px; align-items: center; }
+    .lang-toggle {
+      background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3);
+      color: #fff; padding: 6px 15px; border-radius: 20px; cursor: pointer;
+      font-size: 0.8rem; font-weight: 600; font-family: inherit; transition: background 0.2s; white-space: nowrap;
+    }
+    .lang-toggle:hover { background: rgba(255,255,255,0.25); }
+
+    /* ── TAB BAR ── */
+    .tab-bar { 
+      background: var(--primary-dark); 
+      position: sticky; 
+      top: 64px; 
+      z-index: 199; 
+      border-bottom: 1px solid rgba(255,255,255,0.1); 
+    }
+    .tab-bar-inner { max-width: 960px; margin: 0 auto; display: flex; overflow-x: auto; scrollbar-width: none; }
+    .tab-bar-inner::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      background: none; border: none; color: rgba(255,255,255,0.6); padding: 12px 16px; cursor: pointer;
+      font-size: 0.85rem; font-weight: 600; font-family: inherit; white-space: nowrap;
+      border-bottom: 3px solid transparent; transition: color 0.2s, border-color 0.2s, background 0.2s; letter-spacing: 0.1px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .tab-btn:hover { color: #fff; background: rgba(255,255,255,0.05); }
+    .tab-btn.active { color: #fff; border-bottom-color: #fff; }
+
+    /* ── LAYOUT ── */
+    .main-content { flex: 1; width: 100%; max-width: 960px; margin: 0 auto; padding: 24px 14px 56px; }
+    .tab-panel { display: none; animation: fadeUp 0.2s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ── HERO ── */
+    .hero-bar {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--r);
+      padding: 14px 18px; margin-bottom: 20px; display: flex; align-items: center; gap: 14px; box-shadow: var(--shadow);
+    }
+    .hero-icon-wrap { color: var(--primary); display: flex; align-items: center; justify-content: center; }
+    .hero-icon-wrap svg { width: 28px; height: 28px; stroke-width: 2; }
+    .hero-text strong { display: block; font-size: 0.94rem; font-weight: 700; color: var(--text); }
+    .hero-text span { font-size: 0.76rem; color: var(--text-light); }
+
+    /* ── CARDS & CATEGORIES ── */
+    .card { background: var(--card); border-radius: var(--r); padding: 20px; box-shadow: var(--shadow); border: 1px solid var(--border); margin-bottom: 16px; }
+
+    .cat-section { margin-bottom: 26px; }
+    .cat-header { display: flex; align-items: center; gap: 8px; font-size: 0.86rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; padding: 8px 2px 10px; color: var(--text-mid); }
+    .cat-header::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+    .cat-header.bigha::before { background: var(--cat-bigha); }
+    .cat-header.kani::before  { background: var(--cat-kani); }
+    .cat-header.survey::before{ background: var(--cat-survey); }
+    .cat-header.intl::before  { background: var(--cat-intl); }
+
+    .cat-grid { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); 
+      gap: 12px; 
+    }
+    @media (max-width: 400px) { .cat-grid { grid-template-columns: 1fr; } }
+
+@media(min-width: 800px){
+  .cat-grid { 
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); 
+    }
+}
+    .result-card {
+      background: var(--card); border: 1px solid var(--border); border-left-width: 3px; border-radius: 2px;
+      padding: 14px 12px; display: block; position: relative; transition: box-shadow 0.18s, transform 0.14s;
+    }
+    .rc-content { padding-right: 65px; display: flex; flex-direction: column; justify-content: center; min-height: 48px;}
+    .result-card.bigha  { border-color: var(--cat-bigha); }
+    .result-card.kani   { border-color: var(--cat-kani); }
+    .result-card.survey { border-color: var(--cat-survey); }
+    .result-card.intl   { border-color: var(--cat-intl); }
+    .result-card:hover  { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    
+    .rc-label { font-size: 0.86rem; color: var(--text-light); margin-bottom: 16px; font-weight: 500; }
+    .rc-value { font-size: 1rem; font-weight: 700; color: var(--text); line-height: 1.2; word-wrap: break-word; }
+
+    /* ── INPUTS ── */
+    .section-title { font-size: 1.2rem; font-weight: 700; color: var(--text); margin-bottom: 16px; display: flex; align-items: center; gap: 8px; letter-spacing: -0.02em; }
+    .section-title svg { color: var(--primary); }
+    .section-title-sm { font-size: 0.95rem; font-weight: 600; color: var(--text); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    .section-title-sm svg { color: var(--text-light); width: 1.1em; height: 1.1em; }
+    
+    .input-group { margin-bottom: 14px; }
+    .input-label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: var(--text-mid); }
+    input[type="number"], input[type="text"], select {
+      width: 100%; min-height: 46px; padding: 9px 13px; border: 1px solid var(--border); border-radius: var(--r-sm);
+      font-size: 1rem; font-family: inherit; color: var(--text); background: var(--card); transition: border-color 0.18s, box-shadow 0.18s; -webkit-appearance: none; appearance: none;
+    }
+    input[type="number"]:focus, input[type="text"]:focus, select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light); }
+    select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23777' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 36px; cursor: pointer; }
+    
+    .input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+    .input-row .input-group { margin-bottom: 0; }
+    @media (max-width: 440px) { .input-row { grid-template-columns: 1fr; } }
+
+    .search-wrap { position: relative; margin-bottom: 16px; }
+    .search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-light); pointer-events: none; display: flex; align-items: center; justify-content: center; }
+    .search-wrap input { padding-left: 38px; min-height: 42px; font-size: 0.95rem; }
+
+    /* ── COPY BUTTON ── */
+    .copy-btn {
+      position: absolute; top: 12px; right: 12px; z-index: 10;
+      background: var(--bg); border: 1px solid var(--border); color: var(--text-mid);
+      padding: 6px 10px; border-radius: 6px; cursor: pointer; font-size: 0.7rem; font-weight: 600;
+      font-family: inherit; flex-shrink: 0; transition: all 0.18s; white-space: nowrap; display: flex; align-items: center; gap: 4px;
+    }
+    .copy-btn svg { width: 14px; height: 14px; }
+    .copy-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .copy-btn.copied { background: var(--success); border-color: var(--success); color: #fff; }
+
+    .pill-switch { display: flex; background: var(--card); border: 1px solid var(--border); border-radius: 30px; padding: 4px; margin-bottom: 18px; width: fit-content; box-shadow: var(--shadow); }
+    .pill-opt { padding: 8px 20px; border-radius: 26px; cursor: pointer; font-size: 0.85rem; font-weight: 600; font-family: inherit; color: var(--text-mid); border: none; background: none; transition: all 0.2s; }
+    .pill-opt.active { background: var(--primary); color: #fff; box-shadow: 0 2px 6px rgba(15, 118, 110, 0.25); }
+
+    .quick-ref { background: var(--card); border: 1px solid var(--accent); border-top: 3px solid var(--accent); border-radius: 2px; padding: 16px; margin-top: 24px; box-shadow: var(--shadow); }
+    .quick-ref strong { display: flex; align-items: center; gap: 6px; margin-bottom: 12px; font-size: 0.9rem; color: var(--text); }
+    .quick-ref strong svg { color: var(--accent); width: 1.2em; height: 1.2em; }
+    .qr-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (max-width: 460px) { .qr-grid { grid-template-columns: 1fr; } }
+    .qr-item { background: var(--bg); padding: 10px 12px; border-radius: 6px; font-size: 0.8rem; border: 1px solid var(--border); display: flex; flex-direction: column; cursor: pointer; transition: all 0.2s; }
+    .qr-item:hover { border-color: var(--primary); box-shadow: var(--shadow); transform: translateY(-1px); }
+    .qr-label { font-weight: 700; color: var(--primary-dark); margin-bottom: 2px; }
+    .qr-val { color: var(--text-mid); }
+    .qr-val small { color: var(--text-light); font-size: 0.75rem; }
+
+    .empty-state { text-align: center; padding: 40px 16px; color: var(--text-light); background: var(--card); border: 1px dashed var(--border); border-radius: var(--r); }
+    .empty-icon { display: flex; align-items: center; justify-content: center; margin-bottom: 12px; color: #94a3b8; }
+    .empty-icon svg { width: 36px; height: 36px; stroke-width: 1.5; }
+    .empty-state p { font-size: 0.95rem; }
+
+    .result-hl { background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%); color: #fff; border-radius: var(--r); padding: 20px; margin: 16px 0; text-align: center; box-shadow: var(--shadow-lg); }
+    .rh-label { font-size: 0.85rem; opacity: 0.85; margin-bottom: 4px; font-weight: 500; }
+    .rh-value { font-size: 1.8rem; font-weight: 800; letter-spacing: -0.5px; }
+    .rh-sub { font-size: 0.8rem; opacity: 0.75; margin-top: 4px; }
+    .breakdown { background: var(--card); border: 1px solid var(--accent); border-radius: 2px; padding: 12px 14px; font-size: 0.85rem; color: var(--text-mid); margin-top: 12px; border-left: 3px solid var(--accent); }
+
+    /* ── ACCORDION ── */
+    .accordion { margin-bottom: 12px; }
+    .acc-header { background: var(--card); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 16px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 1rem; transition: all 0.2s; user-select: none; box-shadow: var(--shadow); }
+    .acc-header .acc-title-wrap { display: flex; align-items: center; gap: 8px; }
+    .acc-header .acc-title-wrap svg { color: var(--primary); }
+    .acc-header:hover { background: var(--bg); }
+    .acc-header.open { background: var(--primary-light); color: var(--primary-dark); border-color: rgba(20, 184, 166, 0.4); border-radius: var(--r-sm) var(--r-sm) 0 0; box-shadow: none; }
+    .acc-chevron { transition: transform 0.26s; color: var(--text-light); }
+    .acc-header.open .acc-chevron { transform: rotate(180deg); color: var(--primary); }
+    .acc-body { display: none; background: var(--card); border: 1px solid var(--border); border-top: none; border-radius: 0 0 var(--r-sm) var(--r-sm); padding: 20px; }
+    .acc-body.open { display: block; animation: fadeUp 0.18s ease; }
+
+    .cur-wrap { position: relative; }
+    .cur-sym { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-light); font-size: 1rem; pointer-events: none; }
+    .cur-wrap input { padding-left: 30px; }
+
+    .disclaimer { background: var(--accent-light); border: 1px solid #bfdbfe; border-radius: 2px; padding: 12px 10px; font-size: 0.8rem; color: #1e3a8a; text-align: justify; margin-bottom: 16px; display: flex; align-items: flex-start; gap: 8px; }
+    .disclaimer svg { flex-shrink: 0; width: 16px; height: 16px; margin-top: 2px; }
+
+
+    .pr-card { background: var(--bg); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 14px; margin-bottom: 8px; }
+    .pr-label { font-size: 0.8rem; color: var(--text-mid); font-weight: 600; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+    .pr-label svg { color: var(--text-light); width: 14px; height: 14px; }
+    .pr-value { font-size: 1.2rem; font-weight: 700; color: var(--text); }
+    .pr-sub { font-size: 0.8rem; color: var(--text-light); margin-top: 2px; }
+
+    .ref-wrap { overflow-x: auto; border-radius: var(--r-sm); border: 1px solid var(--border); margin: 16px 0; }
+    .ref-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; white-space: nowrap; background: var(--card); }
+    .ref-table th { background: var(--bg); color: var(--text-mid); padding: 10px 12px; text-align: right; font-weight: 600; border-bottom: 1px solid var(--border); }
+    .ref-table th:first-child { text-align: left; position: sticky; left: 0; z-index: 1; }
+    .ref-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: right; color: var(--text); }
+    .ref-table td:first-child { text-align: left; font-weight: 600; background: #f8fafc; position: sticky; left: 0; border-right: 1px solid var(--border); }
+    .ref-table tr:last-child td { border-bottom: none; }
+    .ref-table tbody tr { cursor: pointer; transition: background 0.1s; }
+    .ref-table tbody tr:hover td { background: var(--primary-light); }
+    .ref-table tbody tr:hover td:first-child { background: var(--primary-light); }
+    .ref-table .self { font-weight: 700; color: var(--primary-mid); }
+
+    .plot-size-card { display: block; background: var(--card); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 14px; margin-bottom: 12px; cursor: pointer; transition: all 0.2s; }
+    .plot-size-card:hover { border-color: var(--primary); background: var(--bg); transform: translateY(-1px); box-shadow: var(--shadow); }
+    .ps-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .ps-badge { background: var(--primary); color: #fff; border-radius: 6px; padding: 4px 10px; font-size: 0.85rem; font-weight: 600; display: inline-block; }
+    .ps-click-hint { font-size: 0.75rem; color: var(--primary); opacity: 0.8; font-weight: 600; display: flex; align-items: center; gap: 4px; }
+    .ps-details { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ps-val { flex: 1 1 auto; text-align: center; background: var(--bg); padding: 6px 10px; border-radius: 6px; font-size: 0.8rem; border: 1px solid var(--border); color: var(--text-mid); }
+    .ps-val strong { color: var(--text); font-weight: 700; }
+
+    .glos-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 14px; }
+    @media (max-width: 540px) { .glos-grid { grid-template-columns: 1fr; } }
+    .glos-card { background: var(--bg); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 14px; text-align: justify; transition: box-shadow 0.18s; }
+    .glos-card:hover { box-shadow: var(--shadow); background: var(--card); }
+    .glos-bn { font-size: 1rem; font-weight: 700; color: var(--primary-dark); font-family: var(--bntext), sans-serif; margin-bottom: 2px; }
+    .glos-en { font-size: 0.85rem; color: var(--text-light); margin-bottom: 6px; font-weight: 600; }
+    .glos-desc { font-size: 0.85rem; color: var(--text-mid); line-height: 1.5; }
+
+    .links-list { list-style: none; margin-top: 12px; }
+    .links-list li { margin-bottom: 8px; }
+    .links-list a { color: var(--primary-dark); text-decoration: none; font-size: 0.9rem; font-weight: 500; display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-radius: var(--r-sm); border: 1px solid var(--border); background: var(--bg); transition: all 0.18s; }
+    .links-list a svg { width: 1.1em; height: 1.1em; color: var(--text-light); }
+    .links-list a:hover { border-color: var(--primary-mid); background: var(--card); box-shadow: var(--shadow); }
+
+    /* ── FORMULAS TAB ── */
+    .formula-intro { background: linear-gradient(135deg, var(--text-mid) 0%, var(--text) 100%); color: #fff; border-radius: var(--r); padding: 20px; margin-bottom: 20px; }
+    .formula-intro h2 { font-size: 1.15rem; font-weight: 600; margin-bottom: 6px; }
+    .formula-intro p { font-size: 0.9rem; opacity: 0.85; line-height: 1.5; text-align: justify; }
+
+    .sys-card { background: var(--card); border-radius: var(--r); border: 1px solid var(--border); box-shadow: var(--shadow); overflow: hidden; margin-bottom: 18px; }
+    .sys-header { padding: 14px 18px; font-weight: 600; font-size: 1rem; color: #fff; display: flex; align-items: center; gap: 8px; }
+    .sys-header.bigha  { background: var(--cat-bigha); }
+    .sys-header.kani   { background: var(--cat-kani); }
+    .sys-header.survey { background: var(--cat-survey); }
+    .sys-header.intl   { background: var(--cat-intl); }
+    .sys-body { padding: 16px 18px; }
+
+    .chain { display: flex; align-items: center; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 12px; gap: 0; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+    .chain::-webkit-scrollbar { height: 6px; }
+    .chain::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    
+    .chain-item { display: flex; flex-direction: column; align-items: center; position: relative; flex-shrink: 0; }
+    .chain-box { border: 2px solid; border-radius: 8px; padding: 10px 14px; text-align: center; min-width: 80px; background: var(--card); transition: transform 0.1s; cursor: pointer; }
+    .chain-box:hover { transform: scale(1.02); box-shadow: var(--shadow); }
+    .chain-box .cb-name { font-weight: 700; font-size: 0.9rem; color: var(--text); }
+    .chain-box .cb-sqft { font-size: 0.75rem; color: var(--text-mid); margin-top: 4px; background: var(--bg); padding: 2px 6px; border-radius: 4px; }
+    .chain-box.bigha  { border-color: var(--cat-bigha); }
+    .chain-box.kani   { border-color: var(--cat-kani);  }
+    .chain-box.survey { border-color: var(--cat-survey); }
+    .chain-box.intl   { border-color: var(--cat-intl);   }
+    
+    .chain-arrow { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 6px; min-width: 46px; flex-shrink: 0; }
+    .chain-arrow .arrow-line { width: 100%; height: 2px; background: #cbd5e1; position: relative; }
+    .chain-arrow .arrow-line::after { content: ''; position: absolute; right: -4px; top: -3px; border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 5px solid #cbd5e1; }
+    .chain-arrow .arrow-label { font-size: 0.7rem; color: var(--text-light); margin-bottom: 4px; text-align: center; white-space: nowrap; font-weight: 600; }
+
+    .formula-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 14px; }
+    @media (max-width: 500px) { .formula-grid { grid-template-columns: 1fr; } }
+    .formula-item { background: var(--bg); border-radius: var(--r-sm); padding: 12px 14px; font-size: 0.85rem; line-height: 1.5; border: 1px solid var(--border); }
+    .formula-item .fi-result { font-weight: 600; font-size: 0.9rem; color: var(--text); display: block; margin-bottom: 2px; }
+    .formula-item .fi-detail { color: var(--text-mid); font-size: 0.8rem; }
+    
+    .f-link { color: var(--primary-dark); font-weight: 700; cursor: pointer; border-bottom: 1px dashed var(--primary); transition: color 0.18s, border-color 0.18s; }
+    .f-link:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+    .cross-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 12px; background: var(--card); }
+    .cross-table th { background: var(--bg); padding: 10px 12px; font-weight: 600; text-align: left; border-bottom: 2px solid var(--border); color: var(--text-mid); }
+    .cross-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--text); }
+    .cross-table tr:last-child td { border-bottom: none; }
+    .cross-table tr:hover td { background: var(--primary-light); cursor: pointer; }
+    .cross-table .unit-name { font-weight: 700; color: var(--primary-dark); }
+
+    /* ── FAB & SCROLL TOP ── */
+    .fab {
+      position: fixed; bottom: 24px; right: 20px; background: var(--teal); color: #fff; border: none; border-radius: 50%;
+      width: 52px; height: 52px; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+      z-index: 300; display: flex; align-items: center; justify-content: center; transition: all 0.2s;
+      text-decoration: none;
+    }
+    .fab svg { width: 22px; height: 22px; }
+    .fab:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.3); background: #000; }
+
+    .back-to-top {
+      position: fixed; bottom: 86px; right: 20px; width: 52px; height: 52px;
+      background: var(--teal); color: #fff; border-radius: 50%; display: flex;
+      align-items: center; justify-content: center; border: none; cursor: pointer;
+      box-shadow: var(--shadow-md); opacity: 0; visibility: hidden;
+      transform: translateY(8px) rotate(-180deg); transition: all 0.3s var(--ease); z-index: 99;
+    }
+    .back-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0) rotate(-180deg); }
+    .back-to-top:hover { background: var(--teal-dark); transform: translateY(-3px) rotate(-180deg); box-shadow: var(--shadow-lg2); }
+
+    /* ── FOOTER ── */
+    footer { text-align: center; padding: 24px 16px; color: var(--text-light); font-size: 0.85rem; border-top: 1px solid var(--border); background: var(--card); }
+
+    .conv-top { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: end; }
+    @media (max-width: 480px) { .conv-top { grid-template-columns: 1fr; } }
+    .text-sm { font-size: 0.85rem; color: var(--text-light); }
+
+    /* ── DISCLAIMER BADGE ── */
+    .disc-badge {
+      display: inline-flex; align-items: center; gap: 3px;
+      font-size: 1rem; font-weight: 600; color: var(--accent);
+      background: transparent; 
+ margin: 0 0 4px 4px;
+      cursor: help; vertical-align: middle; white-space: nowrap;
+    }
+
+.ps-val {
+    flex: 1 1 auto;
+    text-align: center;
+    background: var(--bg);
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    border: 1px solid var(--border);
+    color: var(--text-mid);
+
+    white-space: nowrap;
+}
+
+st {
+  font-weight: 700;
+}
+
+.ps-val,
+.ps-val strong {
+    white-space: nowrap;
+}
+    .disc-badge svg { width: 16px; height: 16px; flex-shrink: 0; }
+    
+    
+.result-card {
+  position: relative; /* Allows child items with absolute positioning to anchor here */
+  display: flex;
+  flex-direction: column;
+}
+
+
+.rc-content { 
+  padding-right: 0px; /* Reduced from 65px so your value text stretches wider */
+  width: 100%;        /* Forces content layout to take full card horizontal width */
+  display: flex; 
+  flex-direction: column; 
+  justify-content: center; 
+  min-height: 48px; 
+}
+
+.copy-btn {
+  position: absolute;
+  top: 12px;         /* Distance from the very top of the card border */
+  right: 12px;       /* Distance from the very right of the card border */
+  margin: 0;         /* Clear out any unwanted margins pulling it out of alignment */
+  z-index: 2;        /* Layer safety to keep it interactable above elements */
+}
+
+
+
+.cross-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--r-sm);
+    margin-top: 12px;
+}
+
+.cross-table {
+    width: max-content;
+    min-width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    background: var(--card);
+    white-space: nowrap;
+}
+
+
+.cross-table th,
+.cross-table td {
+    white-space: nowrap;
+}
+
+
+
+
+/* ════════════════════════════════════════
+   CUSTOM SEARCHABLE DROPDOWN (CDD)
+   Replaces all native <select> elements
+   Preserves existing design tokens
+════════════════════════════════════════ */
+
+/* ── Wrapper ── */
+.cdd {
+  position: relative;
+  width: 100%;
+  display: block;
+}
+
+/* ── Trigger button ── */
+.cdd-trigger {
+  width: 100%;
+  min-height: 46px;
+  padding: 9px 13px 9px 13px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--card);
+  color: var(--text);
+  font-size: 1rem;
+  font-family: inherit;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  transition: border-color 0.18s, box-shadow 0.18s;
+  -webkit-appearance: none;
+  appearance: none;
+  box-sizing: border-box;
+}
+
+.cdd-trigger:hover {
+  border-color: var(--primary);
+}
+
+.cdd-trigger:focus,
+.cdd-trigger--open {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+.cdd-value {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+}
+
+.cdd-arrow {
+  flex-shrink: 0;
+  color: var(--text-mid);
+  display: flex;
+  align-items: center;
+  transition: transform 0.22s var(--ease);
+  pointer-events: none;
+}
+
+.cdd-trigger--open .cdd-arrow {
+  transform: rotate(180deg);
+}
+
+/* ── Dropdown panel ── */
+.cdd-panel {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 600;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  box-shadow: var(--shadow-lg2);
+  overflow: hidden;
+  animation: cddSlideIn 0.14s var(--ease);
+}
+
+@keyframes cddSlideIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Search row ── */
+.cdd-search-wrap {
+  position: relative;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  background: var(--card);
+}
+
+.cdd-search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-light);
+  display: none;
+  align-items: center;
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+.cdd-search {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px 8px 36px;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  font-size: 0.9rem;
+  font-family: inherit;
+  color: var(--text);
+  background: transparent;
+  -webkit-appearance: none;
+}
+
+.cdd-search::placeholder { color: var(--text-light); }
+.cdd-search:focus { border-color: transparent !important; box-shadow: none !important; }
+
+/* ── Scrollable list ── */
+.cdd-list {
+  max-height: 248px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+  padding: 0px 0;
+}
+
+.cdd-list::-webkit-scrollbar { width: 5px; }
+.cdd-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+.cdd-list::-webkit-scrollbar-track { background: transparent; }
+
+/* ── Group header ── */
+.cdd-group {
+  padding-bottom: 2px;
+}
+
+.cdd-group-label {
+  padding: 7px 12px 5px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: var(--text-mid);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  user-select: none;
+}
+
+.cdd-group-label::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  flex-shrink: 0;
+  background: var(--text-mid);
+}
+
+.cdd-cat-bigha::before  { background: var(--cat-bigha); }
+.cdd-cat-kani::before   { background: var(--cat-kani); }
+.cdd-cat-survey::before { background: var(--cat-survey); }
+.cdd-cat-intl::before   { background: var(--cat-intl); }
+
+/* Group label color when category is known */
+.cdd-cat-bigha  { color: var(--cat-bigha); }
+.cdd-cat-kani   { color: var(--cat-kani); }
+.cdd-cat-survey { color: var(--cat-survey); }
+.cdd-cat-intl   { color: var(--cat-intl); }
+
+/* ── Individual option ── */
+.cdd-option {
+  padding: 9px 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  transition: background 0.1s;
+  user-select: none;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+
+.cdd-option:hover,
+.cdd-option.cdd-focused {
+  background: var(--primary-light);
+}
+
+.cdd-option.cdd-sel {
+  background: rgba(15, 118, 110, 0.06);
+}
+
+.cdd-option.cdd-sel .cdd-opt-primary {
+  font-weight: 700;
+  color: var(--primary-dark);
+}
+
+/* Selected check-mark on the right */
+.cdd-option.cdd-sel::after {
+  content: '';
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f766e' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+.cdd-opt-primary {
+  font-size: 0.93rem;
+  font-weight: 500;
+  color: var(--text);
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cdd-opt-secondary {
+  font-size: 0.76rem;
+  color: var(--text-light);
+  flex-shrink: 0;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* ── Empty message ── */
+.cdd-empty {
+  padding: 14px 12px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-light);
+  font-style: italic;
+}
+
+/* ── Mobile ── */
+@media (max-width: 480px) {
+  .cdd-list     { max-height: 210px; }
+  .cdd-option   { min-height: 48px; padding: 10px 12px; }
+}
+
+  </style>
+
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="app-brand">
+      <span class="app-logo"><i data-icon="map"></i></span>
+      <div class="app-meta">
+        <span class="app-name">LandCalc</span>
+        <!--
+        <span class="app-subtitle" id="hSubtitle">Bangladesh Land Calculator</span>
+        -->
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="lang-toggle" id="langBtn" onclick="toggleLang()">বাংলা</button>
+    </div>
+  </div>
+</header>
+
+<nav class="tab-bar">
+  <div class="tab-bar-inner">
+    <button class="tab-btn active" id="tab0" onclick="switchTab(0)"><i data-icon="arrow-left-right"></i> <span id="t1title">Unit Converter</span></button>
+    <button class="tab-btn" id="tab1" onclick="switchTab(1)"><i data-icon="grid-3x3"></i> <span id="t2title">Plot Calculator</span></button>
+    <button class="tab-btn" id="tab2" onclick="switchTab(2)"><i data-icon="calculator"></i> <span id="t3title">Price Calculator</button>
+    <button class="tab-btn" id="tab3" onclick="switchTab(3)"><i data-icon="sigma"></i><span id="t4title"> Formulas</button>
+    <button class="tab-btn" id="tab4" onclick="switchTab(4)"><i data-icon="book-open"></i> <span id="t5title">Reference</button>
+  </div>
+</nav>
+
+<main class="main-content">
+
+  <div class="hero-bar" id="heroBar">
+    <div class="hero-icon-wrap"><i data-icon="compass"></i></div>
+    <div class="hero-text">
+      <strong>Instantly Convert, Price, and Plan</strong>
+      <span>Free · Accurate · 19 Units · Built for Bangladesh</span>
+    </div>
+  </div>
+
+  <section class="tab-panel active" id="panel0">
+    <div class="section-title"><i data-icon="arrow-left-right"></i> <span id="t1title_sec">Unit Converter</span></div>
+
+    <div class="card">
+      <div class="conv-top">
+        <div class="input-group">
+          <label class="input-label" id="l_amount">Enter Amount</label>
+          <input type="number" id="convVal" placeholder="e.g. 5" min="0" step="any"
+                 oninput="runConv()" onchange="runConv()" />
+        </div>
+        <div class="input-group">
+          <label class="input-label" id="l_fromunit">From Unit</label>
+          <select id="convUnit" onchange="runConv()">
+            <optgroup label="Bigha System" data-en="Bigha System" data-bn="বিঘা পদ্ধতি">
+              <option value="chatak" data-en="Chatak" data-bn="ছটাক">Chatak</option>
+              <option value="gonda" data-en="Gonda" data-bn="গণ্ডা">Gonda</option>
+              <option value="ana" data-en="Ana" data-bn="আনা">Ana</option>
+              <option value="katha" data-en="Katha" data-bn="কাঠা">Katha</option>
+              <option value="bigha" data-en="Bigha" data-bn="বিঘা" selected>Bigha</option>
+            </optgroup>
+            <optgroup label="Kani System" data-en="Kani Systems" data-bn="কানি পদ্ধতি">
+              <option value="til" data-en="Til" data-bn="তিল">Til</option>
+              <option value="kranti" data-en="Kranti" data-bn="ক্রান্তি">Kranti</option>
+              <option value="kora" data-en="Kora" data-bn="কড়া">Kora</option>
+              <option value="kani" data-en="Kani" data-bn="কানি">Kani</option>
+              <option value="kani_kachha" data-en="Kachha Kani" data-bn="কাচ্চা কানি">Kani</option>
+            </optgroup>
+            <optgroup label="Survey / Decimal" data-en="Survey / Decimal" data-bn="জরিপ, শতক">
+              <option value="ojutangsho" data-en="Ojutangsho" data-bn="অযুতাংশো">Ojutangsho</option>
+              <option value="decimal" data-en="Decimal" data-bn="শতক">Decimal</option>
+              <option value="sqlink" data-en="Sq Link" data-bn="বর্গলিংক">Sq Link</option>
+              <option value="acre" data-en="Acre" data-bn="একর">Acre</option>
+            </optgroup>
+            <optgroup label="International" data-en="International(s)" data-bn="আন্তর্জাতিক">
+              <option value="sqft" data-en="Sq Feet" data-bn="বর্গফুট">Sq Feet</option>
+              <option value="sqhat" data-en="Sq Hat" data-bn="বর্গহাত">Sq Hat</option>
+              <option value="sqyard" data-en="Sq Yard" data-bn="বর্গগজ">Sq Yard</option>
+              <option value="sqmeter" data-en="Sq Meter" data-bn="বর্গমিটার">Sq Meter</option>
+              <option value="ayer" data-en="Are" data-bn="এয়ার">Are</option>
+              <option value="hectare" data-en="Hectare" data-bn="হেক্টর">Hectare</option>
+            </optgroup>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="search-wrap">
+      <div class="search-icon"><i data-icon="search"></i></div>
+      <input type="text" id="convSearch" placeholder="•••" oninput="filterConv()" />
+    </div>
+
+    <div id="convResults">
+      <div class="empty-state">
+        <div class="empty-icon"><i data-icon="ruler"></i></div>
+        <p id="conv_empty">Enter a value above to see all conversions instantly</p>
+      </div>
+    </div>
+
+    <div class="quick-ref">
+      <strong id="qr_title"><i data-icon="zap"></i> Quick Reference</strong>
+      <div id="quickReference"></div>
+      <!--
+      <div class="qr-grid">
+        <div class="qr-item" onclick="jumpToConverter('bigha', 1)"><span class="qr-label" id="qrl1">1 Bigha</span> <span class="qr-val"><span id="qrv1">33.06 Decimal</span> <small id="qrs1">(14,400 sq ft)</small></span></div>
+        <div class="qr-item" onclick="jumpToConverter('katha', 1)"><span class="qr-label" id="qrl2">1 Katha</span> <span class="qr-val"><span id="qrv2">16 Chatak</span> <small id="qrs2">(720 sq ft)</small></span></div>
+        <div class="qr-item" onclick="jumpToConverter('kani', 1)"><span class="qr-label" id="qrl3">1 Kani</span> <span class="qr-val"><span id="qrv3">20 Gonda</span> <small id="qrs3">(17,280 sq ft)</small></span></div>
+        <div class="qr-item" onclick="jumpToConverter('acre', 1)"><span class="qr-label" id="qrl4">1 Acre</span> <span class="qr-val"><span id="qrv4">100 Decimal</span> <small id="qrs4">(43,560 sq ft)</small></span></div>
+      </div>
+      -->
+    
+    </div>
+  </section>
+
+  <section class="tab-panel" id="panel1">
+    <div class="section-title"><i data-icon="grid-3x3"></i> <span id="t2title_sec">Plot Calculator</span></div>
+
+    <div class="pill-switch">
+      <button class="pill-opt active" id="pmA" onclick="setPlotMode('A')">Dimension → Area</button>
+      <button class="pill-opt" id="pmB" onclick="setPlotMode('B')">Area → Dimensions</button>
+    </div>
+
+    <div id="plotA">
+      <div class="card">
+        <div class="input-group">
+          <label class="input-label" id="l_dimunit">Dimension Unit</label>
+          <select id="dimUnit" onchange="calcDimArea()">
+            <option value="feet" data-en="Feet" data-bn="ফুট">Feet</option>
+            <option value="meter" data-en="Meters" data-bn="মিটার">Meters</option>
+            <option value="yard" data-en="Yards" data-bn="গজ">Yards</option>
+          </select>
+        </div>
+        <div class="input-row">
+          <div class="input-group">
+            <label class="input-label" id="l_length">Length</label>
+            <input type="number" id="dimL" placeholder="0" min="0" step="any" oninput="calcDimArea()" onchange="calcDimArea()" />
+          </div>
+          <div class="input-group">
+            <label class="input-label" id="l_width">Width</label>
+            <input type="number" id="dimW" placeholder="0" min="0" step="any" oninput="calcDimArea()" onchange="calcDimArea()" />
+          </div>
+        </div>
+      </div>
+      <div id="dimAreaRes">
+        <div class="empty-state" style="padding:32px 0">
+          <div class="empty-icon"><i data-icon="move"></i></div>
+          <p id="da_empty">Enter length and width to calculate area</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="plotB" style="display:none">
+      <div class="card">
+        <div class="input-row">
+          <div class="input-group">
+            <label class="input-label" id="l_areamount">Area Amount</label>
+            <input type="number" id="areaVal" placeholder="0" min="0" step="any" oninput="calcAreaDim()" onchange="calcAreaDim()" />
+          </div>
+          <div class="input-group">
+            <label class="input-label" id="l_areaunit">Unit</label>
+            <select id="areaUnit" onchange="calcAreaDim()">
+              <optgroup label="Bigha System" data-en="Bigha System" data-bn="বিঘা পদ্ধতি">
+                <option value="chatak" data-en="Chatak" data-bn="ছটাক">Chatak</option>
+                <option value="gonda" data-en="Gonda" data-bn="গণ্ডা">Gonda</option>
+                <option value="ana" data-en="Ana" data-bn="আনা">Ana</option>
+                <option value="katha" data-en="Katha" data-bn="কাঠা">Katha</option>
+                <option value="bigha" data-en="Bigha" data-bn="বিঘা">Bigha</option>
+              </optgroup>
+              <optgroup label="Kani System" data-en="Kani Systems" data-bn="কানি পদ্ধতি">
+                <option value="til" data-en="Til" data-bn="তিল">Til</option>
+                <option value="kranti" data-en="Kranti" data-bn="ক্রান্তি">Kranti</option>
+                <option value="kora" data-en="Kora" data-bn="কড়া">Kora</option>
+                <option value="kani" data-en="Kani" data-bn="কানি">Kani</option>
+              </optgroup>
+              <optgroup label="Survey / Decimal" data-en="Survey / Decimal" data-bn="জরিপ, শতক">
+                <option value="decimal" data-en="Decimal" data-bn="শতক" selected>Decimal</option>
+                <option value="acre" data-en="Acre" data-bn="একর">Acre</option>
+              </optgroup>
+              <optgroup label="International" data-en="International(s)" data-bn="আন্তর্জাতিক">
+                <option value="sqft" data-en="Sq Feet" data-bn="বর্গফুট">Sq Feet</option>
+                <option value="sqmeter" data-en="Sq Meter" data-bn="বর্গমিটার">Sq Meter</option>
+                <option value="sqyard" data-en="Sq Yard" data-bn="বর্গগজ">Sq Yard</option>
+                <option value="hectare" data-en="Hectare" data-bn="হেক্টর">Hectare</option>
+              </optgroup>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div id="areaDimRes">
+        <div class="empty-state" style="padding:32px 0">
+          <div class="empty-icon"><i data-icon="scaling"></i></div>
+          <p id="ad_empty">Enter area to see equivalent dimensions</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tab-panel" id="panel2">
+    <div class="section-title"><i data-icon="calculator"></i> <span id="t3title_sec">Price Calculator</span></div>
+
+    <div class="accordion">
+      <div class="acc-header" id="accHdrA" onclick="toggleAcc('A')">
+        <div class="acc-title-wrap"><i data-icon="tags"></i> <span id="acc_a_title">Price Per Unit Calculator</span></div>
+        <i data-icon="chevron-down" class="acc-chevron"></i>
+      </div>
+      <div class="acc-body" id="accBodyA">
+        <div class="input-row">
+          <div class="input-group">
+            <label class="input-label" id="l_totalprice">Total Land Price (BDT ৳)</label>
+            <div class="cur-wrap">
+              <span class="cur-sym">৳</span>
+              <input type="number" id="ppuPrice" placeholder="0" min="0" step="any" oninput="calcPPU()" onchange="calcPPU()" />
+            </div>
+          </div>
+          <div class="input-group">
+            <label class="input-label" id="l_totalarea">Total Land Area</label>
+            <input type="number" id="ppuArea" placeholder="0" min="0" step="any" oninput="calcPPU()" onchange="calcPPU()" />
+          </div>
+        </div>
+        <div class="input-group">
+          <label class="input-label" id="l_areaunit2">Area Unit</label>
+          <select id="ppuUnit" onchange="calcPPU()">
+            <optgroup label="Bigha System" data-en="Bigha System" data-bn="বিঘা পদ্ধতি">
+              <option value="chatak" data-en="Chatak" data-bn="ছটাক">Chatak</option>
+              <option value="katha" data-en="Katha" data-bn="কাঠা" selected>Katha</option>
+              <option value="bigha" data-en="Bigha" data-bn="বিঘা">Bigha</option>
+            </optgroup>
+            <optgroup label="Survey / Decimal" data-en="Survey / Decimal" data-bn="জরিপ, শতক">
+              <option value="decimal" data-en="Decimal" data-bn="শতক">Decimal</option>
+              <option value="acre" data-en="Acre" data-bn="একর">Acre</option>
+            </optgroup>
+            <optgroup label="International" data-en="International(s)" data-bn="আন্তর্জাতিক">
+              <option value="sqft" data-en="Sq Feet" data-bn="বর্গফুট">Sq Feet</option>
+              <option value="sqmeter" data-en="Sq Meter" data-bn="বর্গমিটার">Sq Meter</option>
+            </optgroup>
+          </select>
+        </div>
+        <div id="ppuRes"></div>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="acc-header" id="accHdrB" onclick="toggleAcc('B')">
+        <div class="acc-title-wrap"><i data-icon="wallet"></i> <span id="acc_b_title">Total Plot Valuation</span></div>
+        <i data-icon="chevron-down" class="acc-chevron"></i>
+      </div>
+      <div class="acc-body" id="accBodyB">
+        <div class="input-row">
+          <div class="input-group">
+            <label class="input-label" id="l_tvarea">Land Area</label>
+            <input type="number" id="tvArea" placeholder="0" min="0" step="any" oninput="calcTV()" onchange="calcTV()" />
+          </div>
+          <div class="input-group">
+            <label class="input-label" id="l_tvaunit">Area Unit</label>
+            <select id="tvAreaUnit" onchange="calcTV()">
+              <optgroup label="Bigha System" data-en="Bigha System" data-bn="বিঘা পদ্ধতি">
+                <option value="chatak" data-en="Chatak" data-bn="ছটাক">Chatak</option>
+                <option value="katha" data-en="Katha" data-bn="কাঠা" selected>Katha</option>
+                <option value="bigha" data-en="Bigha" data-bn="বিঘা">Bigha</option>
+              </optgroup>
+              <optgroup label="Survey / Decimal" data-en="Survey / Decimal" data-bn="জরিপ, শতক">
+                <option value="decimal" data-en="Decimal" data-bn="শতক">Decimal</option>
+                <option value="acre" data-en="Acre" data-bn="একর">Acre</option>
+              </optgroup>
+              <optgroup label="International" data-en="International(s)" data-bn="আন্তর্জাতিক">
+                <option value="sqft" data-en="Sq Feet" data-bn="বর্গফুট">Sq Feet</option>
+                <option value="sqmeter" data-en="Sq Meter" data-bn="বর্গমিটার">Sq Meter</option>
+              </optgroup>
+            </select>
+          </div>
+        </div>
+        <div class="input-row">
+          <div class="input-group">
+            <label class="input-label" id="l_rate">Rate per Unit (৳)</label>
+            <div class="cur-wrap">
+              <span class="cur-sym">৳</span>
+              <input type="number" id="tvRate" placeholder="0" min="0" step="any" oninput="calcTV()" onchange="calcTV()" />
+            </div>
+          </div>
+          <div class="input-group">
+            <label class="input-label" id="l_rateunit">Rate Unit</label>
+            <select id="tvRateUnit" onchange="calcTV()">
+              <option value="chatak" data-en="per Chatak" data-bn="প্রতি ছটাক">per Chatak</option>
+              <option value="katha" data-en="per Katha" data-bn="প্রতি কাঠা" selected>per Katha</option>
+              <option value="decimal" data-en="per Decimal" data-bn="প্রতি শতক">per Decimal</option>
+              <option value="bigha" data-en="per Bigha" data-bn="প্রতি বিঘা">per Bigha</option>
+              <option value="acre" data-en="per Acre" data-bn="প্রতি একর">per Acre</option>
+              <option value="sqft" data-en="per Sq Ft" data-bn="প্রতি বর্গফুট">per Sq Ft</option>
+            </select>
+          </div>
+        </div>
+        <div id="tvRes"></div>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="acc-header open" id="accHdrC" onclick="toggleAcc('C')">
+        <div class="acc-title-wrap"><i data-icon="file-text"></i> <span id="acc_c_title">Land Tax Estimator (খাজনা)</span></div>
+        <i data-icon="chevron-down" class="acc-chevron"></i>
+      </div>
+      <div class="acc-body open" id="accBodyC">
+        <div class="disclaimer" id="tax_disc"><i data-icon="alert-triangle"></i> Approximate estimate only. Actual tax may vary by district and mouza.</div>
+        <div class="input-row">
+          <div class="input-group">
+            <label class="input-label" id="l_taxarea">Land Area</label>
+            <input type="number" id="taxArea" placeholder="0" min="0" step="any" oninput="calcTax()" onchange="calcTax()" />
+          </div>
+          <div class="input-group">
+            <label class="input-label" id="l_taxunit">Area Unit</label>
+            <select id="taxUnit" onchange="calcTax()">
+              <option value="chatak" data-en="Chatak" data-bn="ছটাক">Chatak</option>
+              <option value="katha" data-en="Katha" data-bn="কাঠা" selected>Katha</option>
+              <option value="decimal" data-en="Decimal" data-bn="শতক">Decimal</option>
+              <option value="bigha" data-en="Bigha" data-bn="বিঘা">Bigha</option>
+              <option value="acre" data-en="Acre" data-bn="একর">Acre</option>
+            </select>
+          </div>
+        </div>
+        <div class="input-group">
+          <label class="input-label" id="l_taxtype">Land Type</label>
+          <select id="taxType" onchange="calcTax()">
+            <option value="agri" data-en="Agricultural" data-bn="কৃষি জমি">Agricultural</option>
+            <option value="resi" data-en="Residential" data-bn="আবাসিক">Residential</option>
+            <option value="comm" data-en="Commercial" data-bn="বাণিজ্যিক">Commercial</option>
+          </select>
+        </div>
+        <div id="taxRes"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tab-panel" id="panel3">
+    <div class="section-title"><i data-icon="sigma"></i> <span id="t4title_sec">Unit Formulas &amp; Hierarchies</span></div>
+
+    <div class="formula-intro">
+      <h2 id="form_intro_title">Complete Formula Reference</h2>
+      <p id="form_intro_sub">Visual hierarchy of all Bangladesh land measurement systems — from smallest to largest, with sq ft equivalents. Tap any unit to jump to the converter.</p>
+    </div>
+
+    <div class="sys-card">
+      <div class="sys-header bigha"><span id="fs_bigha_title">Bigha System (বিঘা পদ্ধতি)</span></div>
+      <div class="sys-body">
+        <div class="chain" id="chain-bigha"></div>
+        <div class="formula-grid" id="fgrid-bigha"></div>
+      </div>
+    </div>
+
+    <div class="sys-card">
+      <div class="sys-header kani"><span id="fs_kani_title">Kani System — 8 Hat Nol (কানি পদ্ধতি)</span></div>
+      <div class="sys-body">
+        <div class="chain" id="chain-kani"></div>
+        <div class="formula-grid" id="fgrid-kani"></div>
+      </div>
+    </div>
+
+    <div class="sys-card">
+      <div class="sys-header survey"><span id="fs_survey_title">Survey / Decimal System (জরিপ পদ্ধতি)</span></div>
+      <div class="sys-body">
+        <div class="chain" id="chain-survey"></div>
+        <div class="formula-grid" id="fgrid-survey"></div>
+      </div>
+    </div>
+
+    <div class="sys-card">
+      <div class="sys-header intl"><span id="fs_intl_title">International &amp; Metric Units</span></div>
+      <div class="sys-body">
+        <div class="chain" id="chain-intl"></div>
+        <div class="formula-grid" id="fgrid-intl"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title-sm"><i data-icon="move"></i> <span id="fs_cross_title">Key Cross-System Equivalences</span></div>
+      <div  style="overflow-x:auto">
+        <table class="cross-table" id="crossTable"></table>
+      </div>
+    </div>
+  </section>
+
+  <section class="tab-panel" id="panel4">
+    <div class="section-title"><i data-icon="book-open"></i> <span id="t5title_sec">Reference Guide</span></div>
+
+    <div class="card">
+      <div class="section-title-sm"><i data-icon="layout-template"></i> <span id="ref_table_title">Full Unit Conversion Table</span></div>
+      <p class="text-sm formula-intro" style="margin-bottom:12px; color: rgba(255, 255, 255, 0.85); text-align: justify;" id="ref_table_sub">Rows show "1 [row unit] = ? [column unit]". Click a row to convert.</p>
+      <div class="ref-wrap" id="refTable"></div>
+    </div>
+
+    <div class="card">
+      <div class="section-title-sm"><i data-icon="grid-2x2"></i> <span id="ref_plots_title">Common Plot Sizes in Bangladesh</span></div>
+      <p class="text-sm" style="margin-bottom:12px" id="ref_plots_sub">Click any plot size to calculate exactly.</p>
+      <div id="refPlots"></div>
+    </div>
+
+    <div class="card">
+      <div class="section-title-sm"><i data-icon="library"></i> <span id="ref_glos_title">Land Document Terms</span></div>
+      <div class="glos-grid" id="refGlos"></div>
+    </div>
+
+    <div class="card">
+      <div class="section-title-sm"><i data-icon="link"></i> <span id="ref_links_title">Useful Government Links</span></div>
+      <ul class="links-list">
+        <li><a href="https://land.gov.bd" target="_blank" rel="noopener"><i data-icon="external-link"></i><span id="lnk1">Ministry of Land</span></a></li>
+        <li><a href="https://dlrs.gov.bd" target="_blank" rel="noopener"><i data-icon="external-link"></i> <span id="lnk2">Directorate of Land Records &amp; Surveys</span></a></li>
+        <li><a href="https://rajuk.gov.bd" target="_blank" rel="noopener"><i data-icon="external-link"></i> <span id="lnk3">RAJUK — Rajdhani Unnayan Kartripakkha</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2026 LandCalc &nbsp;·&nbsp; <span id="footer_txt">Built for Bangladeshi land buyers &amp; sellers</span> &nbsp;·&nbsp; <span id="footer_legal">Not legal advice</span></p>
+</footer>
+
+<a class="fab" title="Share" href="/tools/index.html"><i data-icon="home"></i></a>
+
+<button class="back-to-top" id="back-to-top" aria-label="Back to Top">
+    <i data-icon="chevron-down" style="transform: rotate(180deg);"></i>
+</button>
+
+<script>
+  // --- SVG ICON SYSTEM ---
+const SVGS = {
+  'map': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg>',
+  'arrow-left-right': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>',
+  'grid-3x3': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/><path d="M15 3v18"/></svg>',
+  'calculator': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>',
+  'sigma': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon"><path d="M18 7V4H6l6 8-6 8h12v-3"/></svg>',
+  'book-open': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+  'compass': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg>',
+  'search': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
+  'ruler': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg>',
+  'zap': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>',
+  'copy': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>',
+  'check': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon"><path d="M20 6 9 17l-5-5"/></svg>',
+  'move': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon"><polyline points="5 9 2 12 5 15"/><polyline points="9 5 12 2 15 5"/><polyline points="19 9 22 12 19 15"/><polyline points="9 19 12 22 15 19"/><line x1="2" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="22"/></svg>',
+  'scaling': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon"><path d="M21 3 9 15"/><path d="M12 3H3v18h18v-9"/><path d="M16 3h5v5"/><path d="M14 15H9v-5"/></svg>',
+  'tags': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon"><path d="M9 5H2v7l6.29 6.29c.94.94 2.48.94 3.42 0l8-8c.94-.94.94-2.48 0-3.42L10.4 2.4A2 2 0 0 0 9 2H4a2 2 0 0 0-2 2v5"/><circle cx="6" cy="6" r="2"/></svg>',
+  'chevron-down': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon"><path d="m6 9 6 6 6-6"/></svg>',
+  'wallet': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>',
+  'file-text': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/><line x1="10" x2="8" y1="9" y2="9"/></svg>',
+  'alert-triangle': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>',
+  'calendar': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>',
+  'calendar-days': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg>',
+  'arrow-right': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>',
+  'external-link': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>',
+  'layout-template': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><rect width="18" height="7" x="3" y="3" rx="2" ry="2"/><line x1="3" x2="21" y1="10" y2="10"/><line x1="12" x2="12" y1="10" y2="21"/></svg>',
+  'library': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></svg>',
+  'link': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
+  'grid-2x2': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><line x1="3" x2="21" y1="12" y2="12"/><line x1="12" x2="12" y1="3" y2="21"/></svg>',
+  'home': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>',
+  'info': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>'
+};
+
+const refreshIcons = () => {
+  document.querySelectorAll('i[data-icon]').forEach(el => {
+    const iconName = el.getAttribute('data-icon');
+    if (SVGS[iconName]) {
+      el.outerHTML = SVGS[iconName];
+    }
+  });
+};
+
+// --- BANGLA NUMERAL CONVERSION ---
+const bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+const toBnNum = (str) => {
+  if (lang !== 'bn') return str;
+  return str.toString().replace(/\d/g, d => bnDigits[d]);
+};
+
+// Custom comma formatting before translation
+const bdCommaRaw = (n) => {
+  const isNeg = n < 0;
+  const s = Math.round(Math.abs(n)).toString();
+  let res = s;
+  if (s.length > 3) {
+    const last3 = s.slice(-3);
+    const rest = s.slice(0, -3);
+    res = rest.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + ',' + last3;
+  }
+  return isNeg ? '-' + res : res;
+};
+
+// --- CORE LOGIC ---
+// Unit disclaimer info: always displayed but conditionally sorted/prioritized
+const UNIT_DISCLAIMERS = {
+  ana: {
+    en: 'Ana: Traditionally represents 1/16 of a Bigha. 1 Ana = 900 sq. ft. (Note: Some regional variations may apply).',
+    bn: 'আনা: ঐতিহ্যগতভাবে ১ বিঘার ১/১৬ অংশ। ১ আনা = ৯০০ বর্গফুট (তবে উল্লেখ্য, অঞ্চলভেদে আনার ব্যবহার ভিন্নও হতে পারে)',
+  },
+  kani: {
+    en: 'Kani: Exists in two common forms - Traditional Kani (8 hat nol): 20 Gonda = 17,280 sq. ft. and the Official Kachha Kani: 40 Shotok = 17,424 sq. ft. (the difference between them is about 144 sq. ft.) Therefore, throughout this tool, Traditional Kani is referred to and represented as \"T. Kani\", while Kachcha Kani is referred to and represented as \"K. Kani\".',
+    bn: 'কানি: এর দুটি রূপ প্রচলিত রয়েছে - ​ঐতিহ্যগত কানি (৮ হাত নল): ২০ গণ্ডা = ১৭,২৮০ বর্গফুট। ​সরকারি/কাচ্চা কানি: ৪০ শতক = ১৭,৪২৪ বর্গফুট। (কানি ও কাচ্চা কানির মধ্যে পার্থক্য প্রায় ১৪৪ বর্গফুট) তাই সম্পূর্ণ টুল টিতে ঐতিহ্যগত কানিকে \"ঐ. কানি\", এবং কাচ্চা কানিকে \"ক. কানি\" হিসেবে উল্লেখ এবং ব্যবহার করা হয়ছে।',
+  },
+  gonda: {
+    en: 'Gonda: The primary sub unit of the Kani system. 4 Kora = 1 Gonda = 864 sq. ft. (20 Gonda = 1 Kani). While officially a sub unit of Kani, it is sometimes used colloquially in the Bigha system.',
+    bn: 'গণ্ডা: এটি হলো কানি পদ্ধতির প্রধান উপ-একক। ৪ কড়া = ১ গণ্ডা = ৮৬৪ বর্গফুট (২০ গণ্ডা = ১ কানি) উল্লেখ যে, ক্ষেত্রবিশেষে (মৌখিকভাবে) বিঘা পদ্ধতিতেও এর (তথা গণ্ডার) ব্যবহার দেখা যায়',
+  },
+  sqlink: {
+    en: 'Square Link: A standard survey unit used in official land records (CS, RS, BS). 1 Square Link = 0.4356 sq. ft. and 1,000 Square Links = 1 Shotok while 100,000 Square Links = 1 Acre.',
+    bn: '​বর্গলিংক: সরকারি জরিপ রেকর্ডে (সিএস, আরএস, বিএস) ব্যবহৃত একক। ১ বর্গলিংক = ০.৪৩৫৬ বর্গফুট এবং ১,০০০ বর্গলিংক = ১ শতক আবার ১,০০,০০০ বর্গলিংক = ১ একর',
+  },
+  ojutangsho: {
+    en: 'Ojutangsho: A survey record sub unit representing 1/100 of a Shotok. 1 Ojutangsho is equal to 4.356 sq. ft.',
+    bn: 'অযুতাংশ: জরিপ রেকর্ডে শতকের উপ-একক ১ শতকের ১/১০০ অংশ। ১ অযুতাংশ = ৪.৩৫৬ বর্গফুট, ও ১০০ অযুতাংশ = ১ শতক।',
+  },
+};
+
+const UNITS = {
+  chatak:      { sqft: 45,        en: 'Chatak',                   bn: 'ছটাক',                  cat: 'bigha'  },
+  gonda:       { sqft: 864,       en: 'Gonda',                    bn: 'গণ্ডা',                 cat: 'kani',   disclaimer: true },
+  ana:         { sqft: 900,       en: 'Ana',                      bn: 'আনা',                  cat: 'bigha',  disclaimer: true },
+  katha:       { sqft: 720,       en: 'Katha',                    bn: 'কাঠা',                 cat: 'bigha'  },
+  bigha:       { sqft: 14400,     en: 'Bigha',                    bn: 'বিঘা',                 cat: 'bigha'  },
+  til:         { sqft: 3.6,       en: 'Til',                      bn: 'তিল',                  cat: 'kani'   },
+  kranti:      { sqft: 72,        en: 'Kranti',                   bn: 'ক্রান্তি',              cat: 'kani'   },
+  kora:        { sqft: 216,       en: 'Kora',                     bn: 'কড়া',                 cat: 'kani'   },
+  kani:        { sqft: 17280,     en: 'T. Kani',       bn: 'ঐ. কানি',        cat: 'kani',   disclaimer: true },
+  kani_kachha: { sqft: 17424,     en: 'K. Kani',     bn: 'ক. কানি',     cat: 'kani', disclaimer: true },
+  ojutangsho:  { sqft: 4.356,     en: 'Ojutangsho',               bn: 'অযুতাংশো',              cat: 'survey', disclaimer: true },
+  decimal:     { sqft: 435.6,     en: 'Decimal',                  bn: 'শতক',                  cat: 'survey' },
+  sqlink:      { sqft: 0.4356,    en: 'Sq Link',                  bn: 'বর্গলিংক',              cat: 'survey', disclaimer: true },
+  acre:        { sqft: 43560,     en: 'Acre',                     bn: 'একর',                  cat: 'survey' },
+  sqft:        { sqft: 1,         en: 'Sq Feet',                  bn: 'বর্গফুট',               cat: 'intl'   },
+  sqhat:       { sqft: 2.25,      en: 'Sq Hat',                   bn: 'বর্গহাত',               cat: 'intl'   },
+  sqyard:      { sqft: 9,         en: 'Sq Yard',                  bn: 'বর্গগজ',                cat: 'intl'   },
+  sqmeter:     { sqft: 10.7639,   en: 'Sq Meter',                 bn: 'বর্গমিটার',             cat: 'intl'   },
+  ayer:        { sqft: 1076.39,   en: 'Are',                      bn: 'এয়ার',                 cat: 'intl'   },
+  hectare:     { sqft: 107639,    en: 'Hectare',                  bn: 'হেক্টর',                cat: 'intl'   },
+};
+
+const UNIT_CATS = {
+  bigha:  { label: 'Bigha System',      labelBn: 'বিঘা পদ্ধতি' },
+  kani:   { label: 'Kani Systems',       labelBn: 'কানি পদ্ধতি' },
+  survey: { label: 'Survey / Decimal',  labelBn: 'জরিপ, শতক' },
+  intl:   { label: 'International(s)',     labelBn: 'আন্তর্জাতিক' },
+};
+
+
+
+const sqftToAll = (sqft) => {
+  const r = {};
+  for (const k in UNITS) r[k] = sqft / UNITS[k].sqft;
+  return r;
+};
+
+const toFeet = (v, unit) => {
+  if (unit === 'meter') return v * 3.28084;
+  if (unit === 'yard')  return v * 3;
+  return v;
+};
+
+const fmtNum = (n) => {
+  if (!isFinite(n) || isNaN(n)) return '—';
+  if (n === 0) return toBnNum('0');
+  
+  // Format to 2 decimal places strictly, strip trailing zeros
+  let formatted = parseFloat(n.toFixed(2)).toString();
+  const parts = formatted.split('.');
+  
+  if (Math.abs(n) >= 1000) {
+    parts[0] = bdCommaRaw(parseInt(parts[0]));
+    if (n < 0 && !parts[0].startsWith('-')) parts[0] = '-' + parts[0];
+  }
+  
+  formatted = parts.join('.');
+  return toBnNum(formatted);
+};
+
+const fmtRef = (n) => {
+  if (n === 1) return '<span class="self">' + toBnNum('1') + '</span>';
+  if (Math.abs(n) < 0.01) return '<' + toBnNum('0.01');
+  return fmtNum(n);
+};
+
+const bdComma = (n) => {
+  return toBnNum(bdCommaRaw(n));
+};
+
+const fmtBDT = (n) => {
+  if (!n || n <= 0) return toBnNum('৳0');
+  const r = Math.round(n);
+  if (r >= 1e7) return toBnNum('৳ ') + toBnNum((r / 1e7).toFixed(2)) + (lang === 'bn' ? ' কোটি' : ' Crore');
+  if (r >= 1e5) return toBnNum('৳ ') + toBnNum((r / 1e5).toFixed(2)) + (lang === 'bn' ? ' লাখ' : ' Lakh');
+  return toBnNum('৳ ') + bdComma(r);
+};
+
+const fmtBDTFull = (n) => {
+  if (!n || n <= 0) return toBnNum('৳0');
+  const r = Math.round(n);
+  const plain = toBnNum('৳ ') + bdComma(r);
+  if (r >= 1e7) return toBnNum('৳ ') + toBnNum((r / 1e7).toFixed(2)) + (lang === 'bn' ? ' কোটি' : ' Crore') + ' (' + plain + ')';
+  if (r >= 1e5) return toBnNum('৳ ') + toBnNum((r / 1e5).toFixed(2)) + (lang === 'bn' ? ' লাখ' : ' Lakh') + ' (' + plain + ')';
+  return plain;
+};
+
+const jumpToConverter = (unitKey, amount = 1) => {
+  const sel = document.getElementById('convUnit');
+  const input = document.getElementById('convVal');
+  if (sel) sel.value = unitKey;
+  if (input) input.value = amount;
+  // Sync the custom dropdown display after programmatic value change
+  if (typeof syncDropdownDisplay === 'function') syncDropdownDisplay('convUnit');
+  switchTab(0);
+  runConv();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+let lang = localStorage.getItem('jomi_lang') || 'en';
+
+const STR = {
+  en: {
+    hSubtitle: 'Bangladesh Land Calculator',
+    langBtn: 'ENG',
+    t1title: 'Unit Converter',
+    t2title: 'Plot Calculator',
+    t3title: 'Price Calculator',
+    t4title: 'Unit Formulas',
+    t5title: 'Reference Guide',
+    t1title_sec: 'Unit Converter',
+    t2title_sec: 'Plot Calculator',
+    t3title_sec: 'Price Calculator',
+    t4title_sec: 'Unit Formulas',
+    t5title_sec: 'Reference Guide',
+    heroStrong: 'Instantly Convert, Price, and Plan',
+    heroSub: 'Free · Accurate · 19 Units · For Bangladesh',
+    l_amount: 'Enter Your Amount',
+    ph_amount: 'e.g. 5',
+    ph_zero: '0',
+    l_fromunit: 'From An  Initial Unit',
+    conv_empty: 'Enter a value above to see all conversions',
+    qr_title: 'Quick Reference',
+    qrl1: '1 Bigha', qrv1: '33.06 Decimal', qrs1: '(14,400 sq ft)',
+    qrl4: '1 Katha', qrv4: '16 Chatak', qrs4: '(720 sq ft)',
+    qrl3: '1 Kani',  qrv3: '20 Gonda', qrs3: '(17,280 sq ft)',
+    qrl2: '1 Acre',  qrv2: '100 Decimal', qrs2: '(43,560 sq ft)',
+    l_dimunit: 'The Unit',
+    l_length: 'Length',
+    l_width: 'Width',
+    da_empty: 'Enter length and width to calculate area',
+    pmA: 'Dimension --> Area',
+    pmB: 'Area --> Dimensions',
+    ad_empty: 'Enter area to see equivalent dimensions',
+    l_areamount: 'Area',
+    l_areaunit: 'Unit',
+    acc_a_title: 'Find: Price Per Unit',
+    acc_b_title: 'Total Plot Valuation',
+    acc_c_title: 'Land Tax Estimator',
+    l_totalprice: 'Total Land Price',
+    l_totalarea: 'Total Land Area',
+    l_areaunit2: 'Select Area Unit',
+    l_tvarea: 'Land Area',
+    l_tvaunit: 'Area Unit',
+    l_rate: 'Rate Per Unit',
+    l_rateunit: 'Pick Rate Unit',
+    l_taxarea: 'Land Area',
+    l_taxunit: 'Area Unit',
+    l_taxtype: 'Land Type',
+    tax_disc: 'Note: Actual tax may vary by district or mouza.',
+    ref_table_title: 'Unit Conversion Table',
+    ref_table_sub: 'The first column shows the base unit. The rest of the row shows its equivalent values in other units. Click any row to load that unit into the converter with an amount of 1.',
+    ref_plots_title: 'Common Plot Sizes in Bangladesh',
+    ref_plots_sub: ' ',
+    ref_glos_title: 'Land Document Terms',
+    ref_links_title: 'Useful Government Links',
+    lnk1: 'Ministry of Land',
+    lnk2: 'Directorate of Land Records & Surveys',
+    lnk3: 'RAJUK (Rajdhani Unnayan Kartripakkha)',
+    footer_txt: 'Built for Bangladesh Land Transactions',
+    footer_legal: 'Informational Only, Not Legal Advice',
+    copy: ' ',
+    total_area: 'Total Area',
+    base_unit: 'base unit',
+    if_square: 'If square, each side =',
+    total_plot_value: 'Total Plot Value',
+    annual_tax: 'Annual Tax',
+    fiveyear_tax: '5 Year Tax',
+    per: 'per',
+    per_sqft: 'per sq ft',
+    taka_yr: 'Taka/year',
+    taka_5yr: 'Taka/5 years',
+    agri: 'Agricultural',
+    resi: 'Residential',
+    comm: 'Commercial',
+    unit_label: 'Unit',
+    bigha_label: 'Bigha/Katha',
+    kani_label: 'Kani/Gonda',
+    survey_label: 'Survey',
+    global_label: 'Global',
+    form_intro_title: 'Complete Formula Reference',
+    form_intro_sub: 'A simple visual hierarchy of all Bangladesh land measurement systems (from smallest to largest) tap any card, or number to jump to the converters',
+    fs_bigha_title: 'Bigha System',
+    fs_kani_title: 'Kani System (8 Hat Nol)',
+    fs_survey_title: 'Survey / Decimal System',
+    fs_intl_title: 'International and Metric',
+    fs_cross_title: 'Key Cross-System Equivalences',
+  },
+  
+  
+  
+  
+  bn: {
+    hSubtitle: 'বাংলাদেশ ভূমি ক্যালকুলেটর',
+    langBtn: 'BNG',
+    t1title: 'একক রূপান্তর',
+    t2title: 'জমির মাপ',
+    t3title: 'মূল্য হিসাব',
+    t4title: 'একক সূত্র',
+    t5title: 'তথ্য ও গাইড',
+    t1title_sec: 'একক রূপান্তর',
+    t2title_sec: 'জমির মাপ',
+    t3title_sec: 'মূল্য হিসাব',
+    t4title_sec: 'একক সূত্র',
+    t5title_sec: 'তথ্য ও গাইড',
+    heroStrong: 'জমির যেকোনো পরিমাণ দ্রুত রূপান্তর করুন।',
+    heroSub: 'বিনামূল্যে · নির্ভুল · ১৯টি একক · বাংলাদেশের জন্য তৈরি',
+    l_amount: 'পরিমাণ লিখুন',
+    ph_amount: '১২০', 
+    ph_zero: '০',
+    l_fromunit: 'একক নির্বাচন',
+    conv_empty: 'উপরে পরিমাণ লিখুন, সব রূপান্তর দেখুন',
+    qr_title: 'একনজরে একক',
+    qrl1: '১ বিঘা', qrv1: '৩৩.০৬ শতক', qrs1: '(১৪,৪০০ বর্গফুট)',
+    qrl2: '১ কাঠা', qrv2: '১৬ ছটাক', qrs2: '(৭২০ বর্গফুট)',
+    qrl3: '১ কানি', qrv3: '২০ গণ্ডা', qrs3: '(১৭,২৮০ বর্গফুট)',
+    qrl4: '১ একর', qrv4: '১০০ শতক', qrs4: '(৪৩,৫৬০ বর্গফুট)',
+    l_dimunit: 'একক',
+    l_length: 'দৈর্ঘ্য',
+    l_width: 'প্রস্থ',
+    da_empty: 'দৈর্ঘ্য ও প্রস্থ লিখুন',
+    pmA: 'মাপ --> ক্ষেত্রফল',
+    pmB: 'ক্ষেত্রফল --> মাপ',
+    ad_empty: 'ক্ষেত্রফল লিখুন',
+    l_areamount: 'ক্ষেত্রফলের পরিমাণঃ',
+    l_areaunit: 'একক নির্বাচন করুন',
+    acc_a_title: 'প্রতি একক মূল্য',
+    acc_b_title: 'মোট জমির মূল্য',
+    acc_c_title: 'জমির খাজনা (অনুমান)',
+    l_totalprice: 'মোট মূল্য (টাকা ৳)',
+    l_totalarea: 'মোট পরিমাণ',
+    l_areaunit2: 'একক',
+    l_tvarea: 'জমির মোট পরিমাণ',
+    l_tvaunit: 'একক নির্বাচন করুন',
+    l_rate: 'প্রতি এককের দর (৳)',
+    l_rateunit: 'দরের একক নির্বাচন',
+    l_taxarea: 'পরিমাণ',
+    l_taxunit: 'একক',
+    l_taxtype: 'ধরনঃ',
+    tax_disc: 'প্রকৃত খাজনা জেলা এবং মৌজা অনুযায়ী ভিন্ন হতে পারে।',
+    ref_table_title: 'সম্পূর্ণ একক সারণী',
+    ref_table_sub: 'প্রথম কলামে একক দেখানো হয়েছে, আর বাকি কলামগুলোতে সেই ১ এককের সমতুল্য মান অন্যান্য এককে দেখানো হয়েছে। যেকোনো সারিতে ক্লিক করলে কনভার্টারে ১ পরিমাণসহ সেই এককটি স্বয়ংক্রিয়ভাবে নির্বাচন করা হবে।',
+    ref_plots_title: 'বাংলাদেশে সাধারণ জমি পরিমাণ',
+    ref_plots_sub: ' ',
+    ref_glos_title: 'জমির দলিলের পরিভাষা',
+    ref_links_title: 'প্রয়োজনীয় সরকারি লিংক',
+    lnk1: 'ভূমি মন্ত্রণালয়',
+    lnk2: 'ভূমি রেকর্ড ও জরিপ অধিদপ্তর',
+    lnk3: 'রাজধানী উন্নয়ন কর্তৃপক্ষ (রাজউক)',
+    footer_txt: 'বাংলাদেশের ভূমি লেনদেন সংক্রান্ত হিসাবের জন্য নির্মিত',
+    footer_legal: 'শুধুমাত্র তথ্যগত উদ্দেশ্য, আইনি পরামর্শ নয়',
+    copy: '',
+    total_area: 'মোট ক্ষেত্রফল',
+    base_unit: 'ভিত্তি একক',
+    if_square: 'বর্গক্ষেত্র, বাহু =',
+    total_plot_value: 'মোট জমির মূল্য',
+    annual_tax: 'বার্ষিক খাজনা',
+    fiveyear_tax: '৫ বছরের খাজনা',
+    per: 'প্রতি',
+    per_sqft: 'প্রতি বর্গফুট',
+    taka_yr: 'টাকা/বছর',
+    taka_5yr: 'টাকা/৫ বছর',
+    agri: 'কৃষি জমি',
+    resi: 'আবাসিক',
+    comm: 'বাণিজ্যিক',
+    unit_label: 'একক',
+    bigha_label: 'বিঘা/কাঠা',
+    kani_label: 'কানি/গণ্ডা',
+    survey_label: 'জরিপ',
+    global_label: 'আন্তর্জাতিক',
+    form_intro_title: 'সম্পূর্ণ তথ্যসূত্র',
+    form_intro_sub: 'বাংলাদেশের সমস্ত ভূমি পরিমাপ পদ্ধতির একটি দৃশ্যমান ক্রমবিন্যাস। রূপান্তর করতে যেকোনো [সংখ্যায়] ক্লিক করুন।',
+    fs_bigha_title: 'বিঘা পদ্ধতি',
+    fs_kani_title: 'কানি পদ্ধতি (৮ হাত নল)',
+    fs_survey_title: 'জরিপ, শতক পদ্ধতি',
+    fs_intl_title: 'আন্তর্জাতিক ও মেট্রিক',
+    fs_cross_title: 'প্রধান আন্তঃপদ্ধতি তুলনা',
+  }
+};
+
+const S  = (k) => (STR[lang][k] || STR.en[k] || k);
+const uN = (k) => lang === 'bn' ? UNITS[k].bn : UNITS[k].en;
+const catN = (c) => lang === 'bn' ? UNIT_CATS[c].labelBn : UNIT_CATS[c].label;
+
+const applyLang = () => {
+  document.body.classList.toggle('bn', lang === 'bn');
+  document.documentElement.lang = lang === 'bn' ? 'bn' : 'en';
+
+  const ids = [
+    'hSubtitle','langBtn',
+    't1title','t2title','t3title','t4title','t5title', 't1title_sec','t2title_sec','t3title_sec','t4title_sec','t5title_sec', 
+    'l_amount','l_fromunit','conv_empty','qr_title',
+    'qrl1','qrv1','qrs1','qrl2','qrv2','qrs2','qrl3','qrv3','qrs3','qrl4','qrv4','qrs4',
+    'l_dimunit','l_length','l_width','da_empty','ad_empty','l_areamount','l_areaunit',
+    'acc_a_title','acc_b_title','acc_c_title',
+    'l_totalprice','l_totalarea','l_areaunit2','l_tvarea','l_tvaunit',
+    'l_rate','l_rateunit','l_taxarea','l_taxunit','l_taxtype',
+    'ref_table_title','ref_table_sub','ref_plots_title','ref_plots_sub','ref_glos_title','ref_links_title',
+    'lnk1','lnk2','lnk3','footer_txt','footer_legal',
+    'form_intro_title','form_intro_sub',
+    'fs_bigha_title','fs_kani_title','fs_survey_title','fs_intl_title','fs_cross_title',
+  ];
+  buildQuickReferencePlots();
+  ids.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      const svg = el.parentElement.querySelector('svg');
+      if (svg && el.parentElement === svg.parentElement) {
+         el.lastChild.textContent = ' ' + S(id);
+      } else {
+         el.textContent = S(id);
+      }
+    }
+  });
+
+  const pmA = document.getElementById('pmA');
+  const pmB = document.getElementById('pmB');
+  if (pmA) pmA.textContent = S('pmA');
+  if (pmB) pmB.textContent = S('pmB');
+
+  const hb = document.getElementById('heroBar');
+  if (hb) hb.innerHTML = `<div class="hero-icon-wrap"><i data-icon="compass"></i></div><div class="hero-text"><strong>${S('heroStrong')}</strong><span>${S('heroSub')}</span></div>`;
+
+  const td = document.getElementById('tax_disc');
+  if(td) td.innerHTML = `<i data-icon="alert-triangle"></i> ${S('tax_disc')}`;
+
+  // Update Placeholders
+  ['convVal'].forEach(id => { if (document.getElementById(id)) document.getElementById(id).placeholder = S('ph_amount'); });
+  ['dimL', 'dimW', 'areaVal', 'ppuPrice', 'ppuArea', 'tvArea', 'tvRate', 'taxArea'].forEach(id => { 
+    if (document.getElementById(id)) document.getElementById(id).placeholder = S('ph_zero'); 
+  });
+
+  // Update Select Options & Optgroups
+  document.querySelectorAll('option[data-en], optgroup[data-en]').forEach(el => {
+    if (el.tagName === 'OPTGROUP') {
+      el.label = lang === 'bn' ? el.getAttribute('data-bn') : el.getAttribute('data-en');
+    } else {
+      el.textContent = lang === 'bn' ? el.getAttribute('data-bn') : el.getAttribute('data-en');
+    }
+  });
+
+  runConv();
+  calcDimArea();
+  calcAreaDim();
+  calcPPU();
+  calcTV();
+  calcTax();
+  buildRefTab();
+  buildFormulasTab();
+  
+  refreshIcons();
+};
+
+const toggleLang = () => {
+  lang = lang === 'en' ? 'bn' : 'en';
+  localStorage.setItem('jomi_lang', lang);
+  applyLang();
+  // Rebuild all custom dropdowns with new language
+  if (typeof rebuildAllDropdowns === 'function') rebuildAllDropdowns();
+};
+
+let activeTab = 0;
+const switchTab = (i) => {
+  for (let j = 0; j < 5; j++) {
+    document.getElementById('panel' + j).classList.toggle('active', j === i);
+    document.getElementById('tab' + j).classList.toggle('active', j === i);
+  }
+  activeTab = i;
+  if (i === 3) buildFormulasTab();
+  if (i === 4) buildRefTab();
+  refreshIcons();
+};
+
+const runConv = () => {
+  const raw     = document.getElementById('convVal').value.trim();
+  const fromKey = document.getElementById('convUnit').value;
+  const container = document.getElementById('convResults');
+  const val = parseFloat(raw);
+
+  if (!raw || isNaN(val) || val <= 0) {
+    container.innerHTML = `<div class="empty-state"><div class="empty-icon"><i data-icon="ruler"></i></div><p>${S('conv_empty')}</p></div>`;
+    refreshIcons();
+    return;
+  }
+
+  const sqft = val * UNITS[fromKey].sqft;
+  const all  = sqftToAll(sqft);
+
+  const cats = ['bigha','kani','survey','intl'];
+  let outerHtml = '';
+
+  cats.forEach(cat => {
+    const entries = Object.keys(UNITS).filter(k => UNITS[k].cat === cat && k !== fromKey);
+    if (!entries.length) return;
+
+    let cardsHtml = '';
+    entries.forEach(k => {
+      const v = fmtNum(all[k]);
+      const copyTxt = `${v} ${uN(k)}`;
+      const hasDisclaimer = UNIT_DISCLAIMERS[k] || k === 'kani' || k === 'kani_kachha';
+      const tooltipText = k === 'kani_kachha' ? UNIT_DISCLAIMERS['kani'].en : (UNIT_DISCLAIMERS[k] ? UNIT_DISCLAIMERS[k].en : '');
+      const tooltipTextBn = k === 'kani_kachha' ? UNIT_DISCLAIMERS['kani'].bn : (UNIT_DISCLAIMERS[k] ? UNIT_DISCLAIMERS[k].bn : '');
+      const discBadge = hasDisclaimer ? `<span class="disc-badge" title="${(lang==='bn'?tooltipTextBn:tooltipText).replace(/"/g,'&quot;')}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></span>` : '';
+      cardsHtml += `
+        <div class="result-card ${cat}" data-unit="${k}" data-label="${UNITS[k].en.toLowerCase()} ${UNITS[k].bn}">
+          <div class="rc-content">
+            <div class="rc-label">${uN(k)}${discBadge}</div>
+            <div class="rc-value">${v}</div>
+          </div>
+          <button class="copy-btn" data-copy="${copyTxt}" onclick="doCopy(this)"><i data-icon="copy"></i> ${S('copy')}</button>
+        </div>`;
+    });
+
+    outerHtml += `<div class="cat-section">
+      <div class="cat-header ${cat}">${catN(cat)}</div>
+      <div class="cat-grid">${cardsHtml}</div>
+    </div>`;
+  });
+
+  outerHtml += `<div class="breakdown">
+    ${fmtNum(val)} ${uN(fromKey)} = <strong>${fmtNum(sqft)} sq ft</strong> (${S('base_unit')})
+  </div>`;
+
+  // Always show all disclaimers, but sort the one for the currently selected unit to the top
+  let targetDiscKey = fromKey;
+  if (fromKey === 'kani_kachha') targetDiscKey = 'kani';
+
+  const discKeys = Object.keys(UNIT_DISCLAIMERS);
+  discKeys.sort((a, b) => {
+    if (a === targetDiscKey) return -1;
+    if (b === targetDiscKey) return 1;
+    return 0;
+  });
+
+  outerHtml += `<div class="disclaimers-list" style="margin-top:14px; display:flex; flex-direction:column; gap:8px;">`;
+  discKeys.forEach(k => {
+    const d = UNIT_DISCLAIMERS[k];
+    const isActive = (k === targetDiscKey);
+    outerHtml += `<div class="disclaimer" style="margin:0; ${isActive ? 'border-left-color:#008080; background-color:rgba(0,128,128,0.05);' : 'border-left-color:#d1d5db; background-color:#f9fafb;'}">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;width:16px;height:16px;margin-top:2px; ${isActive ? 'color:#008080;' : 'color:#9ca3af;'}"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+      <span style="${isActive ? 'font-weight:600; color:#111827;' : 'color:#4b5563;'}">${lang === 'bn' ? d.bn : d.en}</span>
+    </div>`;
+  });
+  outerHtml += `</div>`;
+
+  container.innerHTML = outerHtml;
+  refreshIcons();
+};
+
+const filterConv = () => {
+  const q = document.getElementById('convSearch').value.trim().toLowerCase();
+  const container = document.getElementById('convResults');
+  if (!q) { runConv(); return; }
+  const cards = container.querySelectorAll('.result-card');
+  cards.forEach(c => {
+    const lbl = c.getAttribute('data-label') || '';
+    c.style.display = lbl.includes(q) ? '' : 'none';
+  });
+  const sections = container.querySelectorAll('.cat-section');
+  sections.forEach(sec => {
+    const visible = [...sec.querySelectorAll('.result-card')].some(c => c.style.display !== 'none');
+    sec.style.display = visible ? '' : 'none';
+  });
+};
+
+const doCopy = (btn) => {
+  const txt = btn.getAttribute('data-copy');
+  const finish = () => {
+    const orig = `<i data-icon="copy"></i> ${S('copy')}`;
+    btn.innerHTML = `<i data-icon="check"></i> ${S(' ')}`;
+    btn.classList.add('copied');
+    refreshIcons();
+    setTimeout(() => { btn.innerHTML = orig; btn.classList.remove('copied'); refreshIcons(); }, 1600);
+  };
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(txt).then(finish).catch(() => fallbackCopy(txt, finish));
+  } else {
+    fallbackCopy(txt, finish);
+  }
+};
+
+const fallbackCopy = (txt, cb) => {
+  const ta = document.createElement('textarea');
+  ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); } catch(e) {}
+  document.body.removeChild(ta);
+  if (cb) cb();
+};
+
+let plotMode = 'A';
+
+const setPlotMode = (m) => {
+  plotMode = m;
+  document.getElementById('plotA').style.display = m === 'A' ? '' : 'none';
+  document.getElementById('plotB').style.display = m === 'B' ? '' : 'none';
+  document.getElementById('pmA').classList.toggle('active', m === 'A');
+  document.getElementById('pmB').classList.toggle('active', m === 'B');
+};
+
+const calcDimArea = () => {
+  const L = parseFloat(document.getElementById('dimL').value) || 0;
+  const W = parseFloat(document.getElementById('dimW').value) || 0;
+  const dimUnitKey = document.getElementById('dimUnit').value;
+  const dimUnitName = document.getElementById('dimUnit').options[document.getElementById('dimUnit').selectedIndex].text;
+  const container  = document.getElementById('dimAreaRes');
+
+  if (L <= 0 || W <= 0) {
+    container.innerHTML = `<div class="empty-state" style="padding:32px 0"><div class="empty-icon"><i data-icon="move"></i></div><p>${S('da_empty')}</p></div>`;
+    refreshIcons();
+    return;
+  }
+
+  const Lft = toFeet(L, dimUnitKey);
+  const Wft = toFeet(W, dimUnitKey);
+  const sqftTotal = Lft * Wft;
+  const all = sqftToAll(sqftTotal);
+
+  const cats = ['bigha','kani','survey','intl'];
+  let html = `<div style="margin-bottom:10px">`;
+  cats.forEach(cat => {
+    const keys = Object.keys(UNITS).filter(k => UNITS[k].cat === cat);
+    if (!keys.length) return;
+    
+    html += `<div class="cat-section">
+      <div class="cat-header ${cat}">${catN(cat)}</div>
+      <div class="cat-grid">`;
+    keys.forEach(k => {
+      html += `<div class="result-card ${cat}">
+        <div class="rc-content">
+          <div class="rc-label">${uN(k)}</div>
+          <div class="rc-value">${fmtNum(all[k])}</div>
+        </div>
+        <button class="copy-btn" data-copy="${fmtNum(all[k])} ${uN(k)}" onclick="doCopy(this)"><i data-icon="copy"></i> ${S('copy')}</button>
+      </div>`;
+    });
+    html += `</div></div>`;
+  });
+  html += `</div>`;
+  html += `<div class="breakdown">${fmtNum(L)} × ${fmtNum(W)} ${dimUnitName} = <strong>${fmtNum(sqftTotal)} sq ft</strong></div>`;
+
+  container.innerHTML = html;
+  refreshIcons();
+};
+
+const calcAreaDim = () => {
+  const area    = parseFloat(document.getElementById('areaVal').value) || 0;
+  const unitKey = document.getElementById('areaUnit').value;
+  const container = document.getElementById('areaDimRes');
+
+  if (area <= 0) {
+    container.innerHTML = `<div class="empty-state" style="padding:32px 0"><div class="empty-icon"><i data-icon="scaling"></i></div><p>${S('ad_empty')}</p></div>`;
+    refreshIcons();
+    return;
+  }
+
+  const sqftTotal = area * UNITS[unitKey].sqft;
+  const sqrtFt    = Math.sqrt(sqftTotal);
+  const sqrtM     = sqrtFt / 3.28084;
+  const sqrtYd    = sqrtFt / 3;
+
+  const html = `
+    <div class="card" style="margin-top:10px">
+      <div class="section-title-sm"><i data-icon="move"></i> ${S('total_area')}: ${fmtNum(area)} ${uN(unitKey)}</div>
+      <div class="cat-grid" style="margin-bottom:10px">
+        <div class="result-card intl"><div class="rc-content"><div class="rc-label">${uN('sqft')}</div><div class="rc-value">${fmtNum(sqftTotal)}</div></div></div>
+        <div class="result-card intl"><div class="rc-content"><div class="rc-label">${uN('sqmeter')}</div><div class="rc-value">${fmtNum(sqftTotal / 10.7639)}</div></div></div>
+        <div class="result-card intl"><div class="rc-content"><div class="rc-label">${uN('sqyard')}</div><div class="rc-value">${fmtNum(sqftTotal / 9)}</div></div></div>
+      </div>
+      <div class="breakdown" style="margin:0">
+        ${S('if_square')} <strong>${fmtNum(sqrtFt)} ${uN('sqft')}</strong> (<strong>${fmtNum(sqrtM)} ${uN('sqmeter')}</strong>)
+      </div>
+    </div>`;
+  container.innerHTML = html;
+  refreshIcons();
+};
+
+const toggleAcc = (id) => {
+  const hdr  = document.getElementById('accHdr' + id);
+  const body = document.getElementById('accBody' + id);
+  const isOpen = hdr.classList.contains('open');
+  hdr.classList.toggle('open', !isOpen);
+  body.classList.toggle('open', !isOpen);
+};
+
+const calcPPU = () => {
+  const price = parseFloat(document.getElementById('ppuPrice').value) || 0;
+  const area  = parseFloat(document.getElementById('ppuArea').value)  || 0;
+  const unit  = document.getElementById('ppuUnit').value;
+  const container = document.getElementById('ppuRes');
+
+  if (price <= 0 || area <= 0) { container.innerHTML = ''; return; }
+
+  const sqftTotal = area * UNITS[unit].sqft;
+  const ppu = price / area;
+  const ppSqft = price / sqftTotal;
+  const ppDecimal = price / (sqftTotal / UNITS.decimal.sqft);
+  const ppKatha = price / (sqftTotal / UNITS.katha.sqft);
+
+  let html = `<div class="result-hl" style="margin-top:12px">
+    <div class="rh-label">${S('per')} ${uN(unit)}</div>
+    <div class="rh-value">${fmtBDT(ppu)}</div>
+    <div class="rh-sub">${bdComma(Math.round(ppu))} ${lang==='bn'?'টাকা':'Taka'} ${S('per')} ${uN(unit)}</div>
+  </div>`;
+  html += `<div class="cat-grid" style="margin-top:8px">
+    <div class="pr-card"><div class="pr-label"><i data-icon="ruler"></i> ${S('per')} ${uN('sqft')}</div><div class="pr-value">${fmtBDT(ppSqft)}</div></div>
+    <div class="pr-card"><div class="pr-label"><i data-icon="grid-2x2"></i> ${S('per')} ${uN('decimal')}</div><div class="pr-value">${fmtBDT(ppDecimal)}</div></div>
+    <div class="pr-card"><div class="pr-label"><i data-icon="map"></i> ${S('per')} ${uN('katha')}</div><div class="pr-value">${fmtBDT(ppKatha)}</div></div>
+    <div class="pr-card"><div class="pr-label"><i data-icon="globe"></i> ${S('per')} ${uN('sqmeter')}</div><div class="pr-value">${fmtBDT(price / (sqftTotal / UNITS.sqmeter.sqft))}</div></div>
+  </div>`;
+  container.innerHTML = html;
+  refreshIcons();
+};
+
+const calcTV = () => {
+  const area      = parseFloat(document.getElementById('tvArea').value) || 0;
+  const areaUnit  = document.getElementById('tvAreaUnit').value;
+  const rate      = parseFloat(document.getElementById('tvRate').value) || 0;
+  const rateUnit  = document.getElementById('tvRateUnit').value;
+  const container = document.getElementById('tvRes');
+
+  if (area <= 0 || rate <= 0) { container.innerHTML = ''; return; }
+
+  const sqftTotal    = area * UNITS[areaUnit].sqft;
+  const rateUnitSqft = rateUnit === 'sqft' ? 1 : UNITS[rateUnit].sqft;
+  const areaInRateUnit = sqftTotal / rateUnitSqft;
+  const total = areaInRateUnit * rate;
+  const rUnitName = rateUnit === 'sqft' ? uN('sqft') : uN(rateUnit);
+
+  let html = `<div class="result-hl" style="margin-top:12px">
+    <div class="rh-label">${S('total_plot_value')}</div>
+    <div class="rh-value">${fmtBDT(total)}</div>
+    <div class="rh-sub">${bdComma(Math.round(total))} ${lang==='bn'?'টাকা':'Taka'}</div>
+  </div>`;
+  html += `<div class="breakdown">${fmtNum(areaInRateUnit)} ${rUnitName} × ${fmtBDT(rate)} ${S('per')} ${rUnitName} = <strong>${fmtBDTFull(total)}</strong></div>`;
+  container.innerHTML = html;
+};
+
+const TAX = { agri: 5, resi: 25, comm: 100 };
+
+const calcTax = () => {
+  const area = parseFloat(document.getElementById('taxArea').value) || 0;
+  const unit = document.getElementById('taxUnit').value;
+  const type = document.getElementById('taxType').value;
+  const container = document.getElementById('taxRes');
+
+  if (area <= 0) { container.innerHTML = ''; return; }
+
+  const sqft     = area * UNITS[unit].sqft;
+  const decimals = sqft / UNITS.decimal.sqft;
+  const rate     = TAX[type];
+  const annual   = decimals * rate;
+  const fiveYr   = annual * 5;
+  const typeName = { agri: S('agri'), resi: S('resi'), comm: S('comm') }[type];
+
+  let html = `<div class="cat-grid" style="margin-top:12px">
+    <div class="pr-card"><div class="pr-label"><i data-icon="calendar"></i> ${S('annual_tax')}</div><div class="pr-value">${fmtBDT(annual)}</div><div class="pr-sub">${bdComma(Math.round(annual))} ${S('taka_yr')}</div></div>
+    <div class="pr-card"><div class="pr-label"><i data-icon="calendar-days"></i> ${S('fiveyear_tax')}</div><div class="pr-value">${fmtBDT(fiveYr)}</div><div class="pr-sub">${bdComma(Math.round(fiveYr))} ${S('taka_5yr')}</div></div>
+  </div>`;
+  html += `<div class="breakdown">${fmtNum(decimals)} ${uN('decimal')} × ৳${toBnNum(rate)}/${uN('decimal')}/${lang==='bn'?'বছর':'yr'} (${typeName}) = <strong>${fmtBDT(annual)}/${lang==='bn'?'বছর':'yr'}</strong></div>`;
+  container.innerHTML = html;
+  refreshIcons();
+};
+
+const buildChain = (containerId, items, cat) => {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  let html = '';
+  items.forEach((item, i) => {
+    html += `<div class="chain-item">
+      <div class="chain-box ${cat}" onclick="jumpToConverter('${item.key}', 1)" title="Convert 1 ${item.en}">
+        <div class="cb-name">${lang === 'bn' ? item.bn : item.en}</div>
+        <div class="cb-sqft">${toBnNum(item.sqft)} ${uN('sqft')}</div>
+      </div>
+    </div>`;
+    if (i < items.length - 1) {
+      let arrowText = item.rel;
+      if (item.rel && lang === 'bn') arrowText = item.rel.replace('×', '× ').replace(/\d+/g, d => toBnNum(d));
+      html += `<div class="chain-arrow">
+        <div class="arrow-label">${arrowText}</div>
+        <div class="arrow-line"></div>
+      </div>`;
+    }
+  });
+  el.innerHTML = html;
+};
+
+const uL = (amt, uKey, txtEn, txtBn) => `<span class="f-link" onclick="jumpToConverter('${uKey}', ${amt}); event.stopPropagation()">${lang === 'bn' ? toBnNum(txtBn) : txtEn}</span>`;
+const nF = (num) => lang === 'bn' ? toBnNum(num) : num;
+
+const getFormulaData = () => {
+  return {
+    bigha: [
+      { res: `${uL(1,'chatak','1 Chatak','১ ছটাক')} = ${uL(45, 'sqft', '45 Sq Feet', '৪৫ বর্গফুট')}`, det:``},
+      { res: `${uL(16,'chatak','16 Chatak','১৬ ছটাক')} = ${uL(1,'katha','1 Katha','১ কাঠা')} = ${uL(720, 'sqft', '720 Sq Feet', '৭২০ বর্গফুট')}`, det:``},
+      { res: `${uL(1,'ana','1 Ana','১ আনা')} = ${uL(20,'chatak','20 Chatak','২০ ছটাক')} = ${uL(900, 'sqft', '900 Sq Feet', '৯০০ বর্গফুট')}`, det:``},
+      { res: `${uL(20,'katha','20 Katha','২০ কাঠা')} = ${uL(1,'bigha','1 Bigha','১ বিঘা')} = ${uL(14400, 'sqft', '14,400 Sq Feet', '১৪,৪০০ বর্গফুট')}`, det:``},
+      { res: `${uL(1,'bigha','1 Bigha','১ বিঘা')} = ${uL(6400,'sqhat','6,400 Sq Hat','৬,৪০০ বর্গহাত')}`, det:``},
+      { res: `${uL(1,'bigha','1 Bigha','১ বিঘা')} = ${uL(33,'decimal','33.06 Decimal','৩৩.০৬ শতক')} = ${uL(1338,'sqmeter','1,337.8 Sq Meter','১,৩৩৭.৮ বর্গমিটার')}`, det:``},
+      { res: `${uL(3.025,'bigha','3.025 Bigha','৩.০২৫ বিঘা')} = ${uL(1,'acre','1 Acre','১ একর')}`, det: ``},
+      { res: `${uL(1,'acre','1 Acre','১ একর')} = ${uL(3, 'bigha', '3 Bigha', '৩ বিঘা')} ${uL(8, 'chatak', '8 Chatak', '৮ ছটাক')}`, det:``},
+    ],
+    kani: [
+      { res: `${uL(20,'til','20 Til','২০ তিল')} = ${uL(1,'kranti','1 Kranti','১ ক্রান্তি')}`, det: `` },
+      { res: `${uL(3,'kranti','3 Kranti','৩ ক্রান্তি')} = ${uL(1,'kora','1 Kora','১ কড়া')}`, det: `` },
+      { res: `${uL(4,'kora','4 Kora','৪ কড়া')} = ${uL(1,'gonda','1 Gonda','১ গণ্ডা')}`, det: `` },
+      { res: `${uL(20,'gonda','20 Gonda','২০ গণ্ডা')} = ${uL(1,'kani','1 Kani','১ কানি')}`, det: `` },
+      { res: `${uL(80,'kora','80 Kora','৮০ কড়া')} = ${uL(1,'kani','1 Kani','১ কানি')}`, det: `` },
+      { res: `${uL(1,'kani','1 Kani (8 Hat Nol)','১ কানি (৮ হাত নল)')} = ${uL(17280, 'sqft', '17,280 Sq Feet', '১৭,২৮০ বর্গফুট')}`, det: `` },
+      { res: `${uL(1,'kani_kachha','1 Kachha Kani','১ কাচ্চা কানি')} = ${uL(40,'decimal','40 Decimal','৪০ শতক')}`, det: `` },
+      { res: `${uL(1,'kani','1 Kani','১ কানি')} = ${uL(1605,'sqmeter','1,604.6 Sq Meter','১,৬০৪.৬ বর্গমিটার')}`, det: `` },
+    ],
+    survey: [
+      { res: `${uL(1,'sqlink','1 Sq Link','১ বর্গলিংক')} = ${uL(0.4356, 'sqft', '0.4356 Sq Feet', '০.৪৩৫৬ বর্গফুট')}`, det: `` },
+      { res: `${uL(1000,'sqlink','1,000 Sq Links','১,০০০ বর্গলিংক')} = ${uL(1,'decimal','1 Decimal','১ শতক')}`, det: `` },
+      { res: `${uL(1,'decimal','1 Decimal','১ শতক')} = ${uL(100,'ojutangsho','100 Ojutangsho','১০০ অযুতাংশো')}`, det: `` },
+      { res: `${uL(100,'decimal','100 Decimal','১০০ শতক')} = ${uL(1,'acre','1 Acre','১ একর')}`, det: `` },
+      { res: `${uL(33.06,'decimal','33.06 Decimal','৩৩.০৬ শতক')} = ${uL(1,'bigha','1 Bigha','১ বিঘা')}`, det: `` },
+      { res: `${uL(1,'katha','1 Katha','১ কাঠা')} = ${uL(1.65,'decimal','1.65 Decimal','১.৬৫ শতক')}`, det: `` },
+      { res: `${uL(1,'acre','1 Acre','১ একর')} = ${uL(60.5,'katha','60.5 Katha','৬০.৫ কাঠা')}`, det: `` },
+      { res: `${uL(1,'acre','1 Acre','১ একর')} = ${uL(100000,'sqlink','100,000 Sq Links','১,০০,০০০ বর্গলিংক')}`, det: `` },
+    ],
+    intl: [
+      { res: `${uL(1,'sqhat','1 Sq Hat','১ বর্গহাত')} = ${uL(2.25,'sqft','2.25 Sq Ft','২.২৫ বর্গফুট')}`, det: `` },
+      { res: `${uL(1,'sqyard','1 Sq Yard','১ বর্গগজ')} = ${uL(9,'sqft','9 Sq Ft','৯ বর্গফুট')}`, det: `` },
+      { res: `${uL(1,'sqmeter','1 Sq Meter','১ বর্গমিটার')} = ${uL(10.7639,'sqft','10.764 Sq Ft','১০.৭৬৪ বর্গফুট')}`, det: `` },
+      { res: `${uL(1,'ayer','1 Are','১ এয়ার')} = ${uL(100,'sqmeter','100 Sq Meter','১০০ বর্গমিটার')}`, det: `` },
+      { res: `${uL(1,'hectare','1 Hectare','১ হেক্টর')} = ${uL(100,'ayer','100 Are','১০০ এয়ার')}`, det: `` },
+      { res: `${uL(1,'hectare','1 Hectare','১ হেক্টর')} = ${uL(7.475,'bigha','7.475 Bigha','৭.৪৭৫ বিঘা')}`, det: `` },
+      { res: `${uL(1,'acre','1 Acre','১ একর')} = ${uL(4046.86,'sqmeter','4,046.86 Sq Meter','৪,০৪৬.৮৬ বর্গমিটার')}`, det: `` },
+      { res: `${uL(1,'acre','1 Acre','১ একর')} = ${uL(19360,'sqhat','19,360 Sq Hat','১৯,৩৬০ বর্গহাত')}`, det: `` },
+    ]
+  };
+};
+
+const buildFormulaGrid = (containerId, data) => {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  let html = '';
+  data.forEach(item => {
+    html += `<div class="formula-item">
+      <span class="fi-result">${item.res}</span>
+      <span class="fi-detail">${item.det}</span>
+    </div>`;
+  });
+  el.innerHTML = html;
+};
+
+const buildFormulasTab = () => {
+  buildChain('chain-bigha', [
+    { key:'chatak', en:'Chatak', bn:'ছটাক',  sqft:'45',    rel:'×16' },
+    { key:'katha',  en:'Katha',  bn:'কাঠা',  sqft:'720',   rel:'×20' },
+    { key:'bigha',  en:'Bigha',  bn:'বিঘা',  sqft:'14,400', rel:'' },
+  ], 'bigha');
+
+  buildChain('chain-kani', [
+    { key:'til',     en:'Til',     bn:'তিল',      sqft:'3.6',    rel:'×20' },
+    { key:'kranti',  en:'Kranti',  bn:'ক্রান্তি', sqft:'72',     rel:'×3'  },
+    { key:'kora',    en:'Kora',    bn:'কড়া',     sqft:'216',    rel:'×4'  },
+    { key:'gonda',   en:'Gonda',   bn:'গণ্ডা',    sqft:'864',    rel:'×20' },
+    { key:'kani',    en:'Kani',    bn:'কানি',     sqft:'17,280', rel:''    },
+  ], 'kani');
+
+  buildChain('chain-survey', [
+    { key:'sqlink',     en:'Sq Link',     bn:'বর্গলিংক',   sqft:'0.44',   rel:'×1000' },
+    { key:'decimal',    en:'Decimal',     bn:'শতক',         sqft:'435.6',  rel:'×100'  },
+    { key:'acre',       en:'Acre',        bn:'একর',          sqft:'43,560', rel:''      },
+  ], 'survey');
+
+  buildChain('chain-intl', [
+    { key:'sqft',    en:'Sq Foot',  bn:'বর্গফুট',   sqft:'1',        rel:'×2.25'    },
+    { key:'sqhat',   en:'Sq Hat',   bn:'বর্গহাত',   sqft:'2.25',     rel:'×4'       },
+    { key:'sqyard',  en:'Sq Yard',  bn:'বর্গগজ',    sqft:'9',        rel:'≈×1.196'  },
+    { key:'sqmeter', en:'Sq Meter', bn:'বর্গমিটার', sqft:'10.764',   rel:'×100'     },
+    { key:'ayer',    en:'Are',      bn:'এয়ার',      sqft:'1076.39',  rel:'×100'     },
+    { key:'hectare', en:'Hectare',  bn:'হেক্টর',    sqft:'107639',   rel:''         },
+  ], 'intl');
+
+  const formulaData = getFormulaData();
+  buildFormulaGrid('fgrid-bigha', formulaData.bigha);
+  buildFormulaGrid('fgrid-kani', formulaData.kani);
+  buildFormulaGrid('fgrid-survey', formulaData.survey);
+  buildFormulaGrid('fgrid-intl', formulaData.intl);
+
+  buildCrossTable();
+};
+
+const buildCrossTable = () => {
+  const rows = [
+    { name: '1 Bigha',   en: '১ বিঘা',   bigha: '20 Katha',        kani: '0.833 Kani',      survey: '33.06 Decimal', intl: '1,337.8 m²', unit: 'bigha' },
+    { name: '1 Katha',   en: '১ কাঠা',   bigha: '0.05 Bigha',      kani: '0.042 Kani',      survey: '1.65 Decimal',  intl: '66.89 m²',   unit: 'katha' },
+    { name: '1 T. Kani',    en: '১ ঐ. কানি',   bigha: '1.2 Bigha',       kani: '20 Gonda',        survey: '39.67 Decimal', intl: '1,604.6 m²', unit: 'kani' },
+    { name: '1 K. Kani', en: '১ ক. কানি', bigha: '1.21 Bigha', kani: '20.17 Gonda', survey: '40 Decimal',    intl: '1,618.7 m²', unit: 'kani_kachha' },
+    { name: '1 Acre',    en: '১ একর',    bigha: '3.025 Bigha',     kani: '2.521 Kani',      survey: '100 Decimal',   intl: '4,046.9 m²', unit: 'acre' },
+    { name: '1 Decimal', en: '১ শতক',    bigha: '0.03 Bigha',      kani: '0.025 Kani',      survey: '1 Decimal', intl: '40.47 m²',  unit: 'decimal' },
+    { name: '1 Hectare', en: '১ হেক্টর', bigha: '7.475 Bigha',     kani: '6.231 Kani',      survey: '247.1 Decimal', intl: '100 Are',    unit: 'hectare' },
+  ];
+
+  const tbl = document.getElementById('crossTable');
+  if (!tbl) return;
+  let html = `<thead><tr>
+    <th>${S('unit_label')}</th>
+    <th>${S('bigha_label')}</th>
+    <th>${S('kani_label')}</th>
+    <th>${S('survey_label')}</th>
+    <th>${S('global_label')}</th>
+  </tr></thead><tbody>`;
+  rows.forEach(r => {
+    html += `<tr onclick="jumpToConverter('${r.unit}', 1)" title="Convert">
+      <td><span class="unit-name">${lang === 'bn' ? r.en : r.name}</span></td>
+      <td>${lang === 'bn' ? toBnNum(r.bigha).replace('Katha', 'কাঠা').replace('Bigha', 'বিঘা') : r.bigha}</td>
+      <td>${lang === 'bn' ? toBnNum(r.kani).replace('Kani', 'কানি').replace('Gonda', 'গণ্ডা') : r.kani}</td>
+      <td>${lang === 'bn' ? toBnNum(r.survey).replace('Decimal', 'শতক').replace('Ojutangsho', 'অযুতাংশো') : r.survey}</td>
+      <td>${lang === 'bn' ? toBnNum(r.intl).replace('m²', 'বর্গমিঃ').replace('Are', 'এয়ার') : r.intl}</td>
+    </tr>`;
+  });
+  html += `</tbody>`;
+  tbl.innerHTML = html;
+};
+
+const COMMON_PLOTS = [
+  { en: '2 Katha',         bn: '২ কাঠা',        sqft: 2 * 720,    unit: 'katha',       val: 2 },
+  { en: '3 Katha',         bn: '৩ কাঠা',        sqft: 3 * 720,    unit: 'katha',       val: 3 },
+  { en: '5 Katha',         bn: '৫ কাঠা',        sqft: 5 * 720,    unit: 'katha',       val: 5 },
+  { en: '10 Katha',        bn: '১০ কাঠা',       sqft: 10 * 720,   unit: 'katha',       val: 10 },
+  { en: '1 Bigha',         bn: '১ বিঘা',        sqft: 14400,      unit: 'bigha',       val: 1 },
+  { en: '2 Bigha',         bn: '২ বিঘা',        sqft: 28800,      unit: 'bigha',       val: 2 },
+  { en: '1 T. Kani',          bn: '১ ঐ. কানি',        sqft: 17280,      unit: 'kani',        val: 1 },
+  { en: '1 K. Kani',   bn: '১ ক. কানি',   sqft: 17424,      unit: 'kani_kachha', val: 1 },
+  { en: '1 Acre',          bn: '১ একর',        sqft: 43560,      unit: 'acre',        val: 1 },
+  { en: '5 Decimal',       bn: '৫ শতক',        sqft: 5 * 435.6,  unit: 'decimal',     val: 5 },
+  { en: '10 Decimal',      bn: '১০ শতক',       sqft: 10 * 435.6, unit: 'decimal',     val: 10 },
+  { en: '1 Hectare',       bn: '১ হেক্টর',      sqft: 107639.1,   unit: 'hectare',     val: 1 },
+];
+
+const GLOSSARY = [
+  { bn:'খতিয়ান', en:'Khatian', descEn:'A government land record containing details about land ownership, possession, plot information, and land classification. It serves as one of the primary documents for verifying legal ownership.', descBn:'সরকারি ভূমি রেকর্ড যেখানে একটি নির্দিষ্ট জমির মালিক, দখলদার, জমির পরিমাণ, শ্রেণি এবং সংশ্লিষ্ট দাগ নম্বরের তথ্য সংরক্ষিত থাকে। জমির মালিকানা যাচাই ও আইনি অধিকার প্রতিষ্ঠার অন্যতম গুরুত্বপূর্ণ দলিল হিসেবে ইহা ব্যবহৃত হয়।' },
+  { bn:'দাগ', en:'Dag (Plot Number)', descEn:'A unique identification number assigned to each individual parcel of land within a mouza. It is used to locate and distinguish specific plots in maps and land records.', descBn:'মৌজার ভেতরে প্রতিটি পৃথক জমিখণ্ডকে শনাক্ত করার জন্য নির্ধারিত অনন্য নম্বর। খতিয়ান, মানচিত্র এবং অন্যান্য ভূমি রেকর্ডে নির্দিষ্ট জমি সনাক্ত করার প্রধান ভিত্তি হিসেবে ব্যবহৃত হয়।' },
+  { bn:'আর এস / বি এস / সি এস', en:'RS / BS / CS Records', descEn:'Official land survey records prepared during different survey periods. CS (Cadastral Survey), RS (Revisional Survey), and BS (Bangladesh Survey) provide ownership, boundary, and land information for their respective eras.', descBn:'বাংলাদেশে বিভিন্ন সময়ে পরিচালিত ভূমি জরিপের সরকারি রেকর্ড। CS (Cadastral Survey), RS (Revisional Survey) এবং BS (Bangladesh Survey) প্রতিটি নির্দিষ্ট সময়ের জমির মালিকানা, দখল এবং সীমানা সম্পর্কিত তথ্য সংরক্ষণ করে।' },
+  { bn:'মৌজা', en:'Mouza', descEn:'The smallest administrative land unit used in Bangladesh for land surveys and record management. All land records, maps, and plot numbers are organized based on mouzas.', descBn:'ভূমি প্রশাসনের ক্ষুদ্রতম ভৌগোলিক একক, যার ভিত্তিতে ভূমি জরিপ, খতিয়ান, দাগ নম্বর এবং অন্যান্য সরকারি রেকর্ড সংরক্ষণ করা হয়। প্রতিটি জমি নির্দিষ্ট একটি মৌজার অন্তর্ভুক্ত থাকে।' },
+  { bn:'পর্চা', en:'Porcha', descEn:'A certified copy of a Khatian issued by the government. It is commonly used to verify ownership, plot details, and other land-related information.', descBn:'খতিয়ানের সরকারি প্রত্যয়িত অনুলিপি, যা ভূমি অফিস থেকে সংগ্রহ করা যায়। জমির মালিকানা, দাগ নম্বর, জমির পরিমাণ এবং অন্যান্য রেকর্ড যাচাইয়ের জন্য এটি ব্যাপকভাবে ব্যবহৃত হয়।' },
+  { bn:'নামজারি', en:'Mutation (Namjari)', descEn:'The official process of updating government land records after a sale, inheritance, gift, or other legal transfer of ownership. Mutation ensures that the new owner\'s name is recorded in official records.', descBn:'জমি ক্রয়, উত্তরাধিকার, হেবা, দান বা অন্যান্য বৈধ হস্তান্তরের পর সরকারি ভূমি রেকর্ডে নতুন মালিকের নাম অন্তর্ভুক্ত করার প্রশাসনিক প্রক্রিয়া। মালিকানা হালনাগাদ ও সরকারি স্বীকৃতি নিশ্চিত করতে নামজারি অপরিহার্য।' },
+  { bn:'ডিসিআর', en:'DCR Receipt', descEn:'A government-issued receipt that serves as proof of payment for land-related fees, taxes, or administrative charges. It is often required during land transactions and record updates.', descBn:'Demand Collection Register (DCR) এর আওতায় প্রদত্ত সরকারি রসিদ, যা নির্দিষ্ট ভূমি সংক্রান্ত ফি, কর বা অন্যান্য সরকারি পাওনা পরিশোধের প্রমাণ হিসেবে ব্যবহৃত হয়। ভূমি লেনদেন ও রেকর্ড হালনাগাদের ক্ষেত্রে এটি গুরুত্বপূর্ণ সহায়ক নথি।' },
+  { bn:'বায়া দলিল', en:'Baya Deed (Chain Deed)', descEn:'A collection of previous ownership deeds that establishes the historical chain of title for a property. It helps verify the seller\'s legal ownership and right to transfer the land.', descBn:'জমির পূর্ববর্তী মালিকানা হস্তান্তরের ধারাবাহিক দলিলসমূহের শৃঙ্খল, যা বিক্রেতার আইনগত মালিকানা ও হস্তান্তরের অধিকার যাচাই করতে ব্যবহৃত হয়। জমি কেনার আগে বায়া দলিল পরীক্ষা করা অত্যন্ত গুরুত্বপূর্ণ।' },
+  { bn:'হেবা দলিল', en:'Heba Deed', descEn:'A legal deed used under Islamic law to transfer land or property as a gift without financial consideration, typically among family members. It grants lawful ownership rights to the recipient.', descBn:'ইসলামী আইন অনুযায়ী কোনো আর্থিক বিনিময় ছাড়াই স্বেচ্ছায় জমি বা সম্পত্তি অন্য কাউকে, সাধারণত পরিবারের সদস্যকে, উপহার হিসেবে হস্তান্তরের দলিল। বৈধ হেবা সম্পন্ন হলে প্রাপক সম্পত্তির আইনগত অধিকার লাভ করেন।' },
+  { bn:'রাজউক', en:'RAJUK', descEn:'Rajdhani Unnayan Kartripakkha. The Capital Development Authority responsible for urban planning, land use regulation, and building approvals in Dhaka and surrounding areas. RAJUK oversees development permits and ensures compliance with planning regulations.', descBn:'Rajdhani Unnayan Kartripakkha: রাজধানী ঢাকা ও পার্শ্ববর্তী এলাকার পরিকল্পিত নগর উন্নয়ন, ভূমি ব্যবহার নিয়ন্ত্রণ এবং ভবন নির্মাণ অনুমোদনের দায়িত্বপ্রাপ্ত সরকারি সংস্থা। নির্মাণ অনুমোদন, নকশা পাস এবং নগর পরিকল্পনার ক্ষেত্রে রাজউকের অনুমোদন অত্যন্ত গুরুত্বপূর্ণ।' },
+];
+
+const buildRefTab = () => {
+  buildRefTable();
+  buildCommonPlots();
+  buildGlossary();
+};
+
+const buildRefTable = () => {
+  const keys = ['chatak','katha','bigha','kani','kani_kachha','decimal','acre','sqft','sqmeter','hectare'];
+    let html = `<table class="ref-table"><thead><tr><th>${S('unit_label')}</th>`;
+  for (const k of keys) html += `<th>${uN(k)}</th>`;
+  html += `</tr></thead><tbody>`;
+  for (const row of keys) {
+    html += `<tr onclick="jumpToConverter('${row}', 1)" title="Convert">
+      <td>${uN(row)}</td>`;
+    for (const col of keys) {
+      html += `<td>${fmtRef(UNITS[row].sqft / UNITS[col].sqft)}</td>`;
+    }
+    html += `</tr>`;
+  }
+  html += `</tbody></table>`;
+  document.getElementById('refTable').innerHTML = html;
+};
+
+const buildCommonPlots = () => {
+  let html = '';
+  for (const p of COMMON_PLOTS) {
+    const dec  = p.sqft / UNITS.decimal.sqft;
+    const sqm  = p.sqft / UNITS.sqmeter.sqft;
+    const katha = p.sqft / UNITS.katha.sqft;
+    const acre = p.sqft / UNITS.acre.sqft;
+    
+    html += `<div class="plot-size-card" onclick="jumpToConverter('${p.unit}', ${p.val})" title="Click to calculate">
+      <div class="ps-top">
+        <span class="ps-badge">${lang === 'bn' ? p.bn : p.en}</span>
+        <span class="ps-click-hint">${lang === 'bn' ? 'রূপান্তর করুন' : 'Convert'} <i data-icon="arrow-right"></i></span>
+      </div>
+      <div class="ps-details">
+        <span class="ps-val"><strong>${fmtNum(p.sqft)}</strong> ${lang === 'bn' ? 'বর্গফুট' : 'sq ft'}</span>
+        <span class="ps-val"><strong>${fmtNum(dec)}</strong> ${lang === 'bn' ? 'শতক' : 'Dec'}</span>
+        <span class="ps-val"><strong>${fmtNum(sqm)}</strong> ${lang === 'bn' ? 'বর্গমিঃ' : 'm²'}</span>
+        <span class="ps-val"><strong>${fmtNum(katha)}</strong> ${lang === 'bn' ? 'কাঠা' : 'Katha'}</span>
+        <span class="ps-val"><strong>${fmtNum(acre)}</strong> ${lang === 'bn' ? 'একর' : 'Acre'}</span>
+      </div>
+    </div>`;
+  }
+  document.getElementById('refPlots').innerHTML = html;
+  refreshIcons();
+};
+
+const buildGlossary = () => {
+  let html = '';
+  for (const g of GLOSSARY) {
+    html += `<div class="glos-card">
+      <div class="glos-bn">${g.bn}</div>
+      <div class="glos-en">${g.en}</div>
+      <div class="glos-desc">${lang === 'bn' ? g.descBn : g.descEn}</div>
+    </div>`;
+  }
+  document.getElementById('refGlos').innerHTML = html;
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+  applyLang();
+  // Initialize all custom searchable dropdowns
+  if (typeof initCustomDropdowns === 'function') initCustomDropdowns();
+});
+
+const btt = document.getElementById('back-to-top');
+window.addEventListener('scroll', () => { 
+    window.scrollY > 400 ? btt.classList.add('visible') : btt.classList.remove('visible'); 
+}, { passive: true });
+
+btt.addEventListener('click', () => { 
+    window.scrollTo({ top: 0, behavior: 'smooth' }); 
+});
+
+
+const QUICK_REFERENCE = [
+  {
+    unit: 'bigha',
+    val: 1,
+    en: '1 Bigha',
+    bn: '১ বিঘা'
+  },
+  {
+    unit: 'kani',
+    val: 1,
+    en: '1 Kani',
+    bn: '১ কানি'
+  },
+  {
+    unit: 'acre',
+    val: 1,
+    en: '1 Acre',
+    bn: '১ একর'
+  },
+  {
+    unit: 'katha',
+    val: 1,
+    en: '1 Katha',
+    bn: '১ কাঠা'
+  },
+];
+
+const buildQuickReferencePlots = () => {
+  const container = document.getElementById('quickReference');
+  if (!container) return;
+
+  let html = '';
+
+  QUICK_REFERENCE.forEach(item => {
+    const sqft = item.val * UNITS[item.unit].sqft;
+
+    const decimal = sqft / UNITS.decimal.sqft;
+    const katha = sqft / UNITS.katha.sqft;
+    const sqm = sqft / UNITS.sqmeter.sqft;
+    const acre = sqft / UNITS.acre.sqft;
+
+    html += `
+      <div
+        class="plot-size-card"
+        onclick="jumpToConverter('${item.unit}', ${item.val})"
+        title="Click to convert"
+      >
+        <div class="ps-top">
+          <span class="ps-badge">
+            ${lang === 'bn' ? item.bn : item.en}
+          </span>
+
+          <span class="ps-click-hint">
+            ${lang === 'bn' ? 'রূপান্তর করুন' : 'Convert'}
+            <i data-icon="arrow-right"></i>
+          </span>
+        </div>
+
+        <div class="ps-details">
+        <span class="ps-val"><st>${fmtNum(decimal)}</st> ${lang === 'bn' ? 'শতক' : 'Dec'}</span>
+        <span class="ps-val"><st>${fmtNum(sqm)}</st> ${lang === 'bn' ? 'বর্গমিঃ' : 'm²'}</span>
+        <span class="ps-val"><st>${fmtNum(sqft)}</st> ${lang === 'bn' ? 'বর্গফুট' : 'ft²'}</span>
+        
+  
+<!--
+          <span class="ps-val">
+            <strong>${fmtNum(decimal)}</strong>
+            ${lang === 'bn' ? 'শতক' : 'Decimal'}
+          </span>
+
+          <span class="ps-val">
+            <strong>${fmtNum(katha)}</strong>
+            ${lang === 'bn' ? 'কাঠা' : 'Katha'}
+          </span>
+
+          <span class="ps-val">
+            <strong>${fmtNum(sqm)}</strong>
+            ${lang === 'bn' ? 'বর্গমিটার' : 'm²'}
+          </span>
+
+          <span class="ps-val">
+            <strong>${fmtNum(acre)}</strong>
+            ${lang === 'bn' ? 'একর' : 'Acre'}
+          </span>
+ -->
+        </div>
+      </div>
+    `;
+  });
+
+  container.innerHTML = html;
+  refreshIcons();
+};
+
+
+
+/* ════════════════════════════════════════════════════════════
+   CUSTOM SEARCHABLE DROPDOWN COMPONENT
+   Replaces all native <select id="..."> elements with a
+   modern combobox. All hidden <select>s remain in the DOM
+   so existing business logic (`.value`, `onchange`, etc.)
+   continues to work without modification.
+════════════════════════════════════════════════════════════ */
+;(function () {
+  'use strict';
+
+  // ── Registry ────────────────────────────────────────────────
+  const _cddMap = new Map();
+
+  const _closeAll = (except = null) => {
+    _cddMap.forEach(inst => { if (inst !== except) inst.close(); });
+  };
+
+  // Close on outside click / Escape
+  document.addEventListener('click', () => _closeAll());
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') _closeAll(); });
+
+  // Current language helper (reads global `lang` variable)
+  const _isBn = () => (typeof lang !== 'undefined' && lang === 'bn');
+
+  // Derive CSS category token from group label
+  const _catFromGroup = (en, bn) => {
+    const s = ((en || '') + (bn || '')).toLowerCase();
+    if (s.includes('bigha'))                              return 'bigha';
+    if (s.includes('kani'))                               return 'kani';
+    if (s.includes('survey') || s.includes('decimal') || s.includes('জরিপ')) return 'survey';
+    if (s.includes('international') || s.includes('আন্তর্জাতিক'))            return 'intl';
+    return null;
+  };
+
+  // ── CustomDropdown class ─────────────────────────────────────
+  class CustomDropdown {
+    constructor(selectEl) {
+      this.sel      = selectEl;
+      this.id       = selectEl.id;
+      this.opts     = [];   // {value, enLabel, bnLabel, gEn, gBn, cat}
+      this._flat    = [];   // flat list of rendered option <div>s
+      this._focusIdx = -1;
+
+      this._readOptions();
+      this._build();
+      this._attachEvents();
+    }
+
+    /* ── Read options from the hidden <select> ── */
+    _readOptions() {
+      this.opts = [];
+      for (const child of this.sel.children) {
+        if (child.tagName === 'OPTGROUP') {
+          const gEn = child.getAttribute('data-en') || child.label;
+          const gBn = child.getAttribute('data-bn') || child.label;
+          const cat = _catFromGroup(gEn, gBn);
+          for (const opt of child.children) {
+            this.opts.push({
+              value:   opt.value,
+              enLabel: opt.getAttribute('data-en') || opt.textContent.trim(),
+              bnLabel: opt.getAttribute('data-bn') || opt.textContent.trim(),
+              gEn, gBn, cat
+            });
+          }
+        } else if (child.tagName === 'OPTION') {
+          this.opts.push({
+            value:   child.value,
+            enLabel: child.getAttribute('data-en') || child.textContent.trim(),
+            bnLabel: child.getAttribute('data-bn') || child.textContent.trim(),
+            gEn: null, gBn: null, cat: null
+          });
+        }
+      }
+    }
+
+    /* ── Build DOM ── */
+    _build() {
+      // Hide the native select but keep it in the DOM
+      this.sel.style.cssText = 'position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;';
+
+      // Outer wrapper
+      this.wrap = document.createElement('div');
+      this.wrap.className = 'cdd';
+
+      /* -- Trigger button -- */
+      this.btn = document.createElement('button');
+      this.btn.type = 'button';
+      this.btn.className = 'cdd-trigger';
+      this.btn.setAttribute('aria-haspopup', 'listbox');
+      this.btn.setAttribute('aria-expanded', 'false');
+      this.btn.setAttribute('aria-controls', 'cddp-' + this.id);
+
+      this._valSpan = document.createElement('span');
+      this._valSpan.className = 'cdd-value';
+
+      const arrow = document.createElement('span');
+      arrow.className = 'cdd-arrow';
+      arrow.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>';
+
+      this.btn.appendChild(this._valSpan);
+      this.btn.appendChild(arrow);
+
+      /* -- Panel -- */
+      this.panel = document.createElement('div');
+      this.panel.className = 'cdd-panel';
+      this.panel.id = 'cddp-' + this.id;
+      this.panel.setAttribute('role', 'listbox');
+      this.panel.hidden = true;
+
+      /* -- Search row -- */
+      const sw = document.createElement('div');
+      sw.className = 'cdd-search-wrap';
+
+      const si = document.createElement('span');
+      si.className = 'cdd-search-icon';
+      si.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>';
+
+      this.searchEl = document.createElement('input');
+      this.searchEl.type = 'text';
+      this.searchEl.className = 'cdd-search';
+      this.searchEl.setAttribute('autocomplete', 'off');
+      this.searchEl.setAttribute('autocorrect', 'off');
+      this.searchEl.setAttribute('spellcheck', 'false');
+      this.searchEl.setAttribute('aria-label', 'Search');
+
+      sw.appendChild(si);
+      sw.appendChild(this.searchEl);
+
+      /* -- List -- */
+      this.listEl = document.createElement('div');
+      this.listEl.className = 'cdd-list';
+
+      this.panel.appendChild(sw);
+      this.panel.appendChild(this.listEl);
+      this.wrap.appendChild(this.btn);
+      this.wrap.appendChild(this.panel);
+
+      // Insert wrapper right after the hidden select
+      this.sel.parentNode.insertBefore(this.wrap, this.sel.nextSibling);
+
+      this._renderList('');
+      this._syncTrigger();
+    }
+
+    /* ── Render option list (with optional filter query) ── */
+    _renderList(q) {
+      this.listEl.innerHTML = '';
+      this._flat = [];
+      this._focusIdx = -1;
+
+      const bn    = _isBn();
+      const query = q.trim().toLowerCase();
+
+      /* Organise options into groups */
+      const groups = Object.create(null); // gEn -> {gBn, cat, items[]}
+      const noGrp  = [];
+
+      for (const opt of this.opts) {
+        if (query) {
+          // Search across both languages plus common alternative spellings
+          const hay = (opt.enLabel + ' ' + opt.bnLabel).toLowerCase();
+          if (!hay.includes(query)) continue;
+        }
+        if (opt.gEn) {
+          if (!groups[opt.gEn]) groups[opt.gEn] = { gBn: opt.gBn, cat: opt.cat, items: [] };
+          groups[opt.gEn].items.push(opt);
+        } else {
+          noGrp.push(opt);
+        }
+      }
+
+      // Un-grouped options first
+      for (const opt of noGrp) {
+        const el = this._makeOptEl(opt, bn);
+        this.listEl.appendChild(el);
+        this._flat.push(el);
+      }
+
+      // Grouped options
+      for (const gKey in groups) {
+        const g = groups[gKey];
+        if (!g.items.length) continue;
+
+        const grp = document.createElement('div');
+        grp.className = 'cdd-group';
+
+        const hdr = document.createElement('div');
+        hdr.className = 'cdd-group-label' + (g.cat ? ' cdd-cat-' + g.cat : '');
+        hdr.textContent = bn ? g.gBn : gKey;
+        grp.appendChild(hdr);
+
+        for (const opt of g.items) {
+          const el = this._makeOptEl(opt, bn);
+          grp.appendChild(el);
+          this._flat.push(el);
+        }
+        this.listEl.appendChild(grp);
+      }
+
+      if (!this._flat.length) {
+        const empty = document.createElement('div');
+        empty.className = 'cdd-empty';
+        empty.textContent = bn ? 'কিছু পাওয়া যায়নি' : 'No results found';
+        this.listEl.appendChild(empty);
+      }
+
+      // Update search placeholder to match current language
+      this.searchEl.placeholder = bn ? 'একক খুঁজুন…' : 'Search units…';
+    }
+
+    /* ── Build one option element ── */
+    _makeOptEl(opt, bn) {
+      const el = document.createElement('div');
+      el.className = 'cdd-option';
+      el.setAttribute('role', 'option');
+      el.setAttribute('data-v', opt.value);
+
+      const primary   = bn ? opt.bnLabel : opt.enLabel;
+      const secondary = bn ? opt.enLabel : opt.bnLabel;
+
+      const p = document.createElement('span');
+      p.className = 'cdd-opt-primary';
+      p.textContent = primary;
+      el.appendChild(p);
+
+      // Secondary label only if different from primary
+      if (secondary && secondary.trim() !== primary.trim()) {
+        const s = document.createElement('span');
+        s.className = 'cdd-opt-secondary';
+        s.textContent = secondary;
+        el.appendChild(s);
+      }
+
+      if (opt.value === this.sel.value) {
+        el.classList.add('cdd-sel');
+        el.setAttribute('aria-selected', 'true');
+      }
+
+      el.addEventListener('click', e => { e.stopPropagation(); this._pick(opt.value); });
+      el.addEventListener('mouseenter', () => { this._setFocusIdx(this._flat.indexOf(el)); });
+      return el;
+    }
+
+    /* ── Select a value ── */
+    _pick(value) {
+      this.sel.value = value;
+      this._syncTrigger();
+      this.close();
+      // Fire the native change event so existing onchange handlers execute
+      this.sel.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+
+    /* ── Sync trigger text & selected state in the list ── */
+    _syncTrigger() {
+      this._valSpan.textContent = this._getLabelFor(this.sel.value);
+      // Update aria-selected on all rendered options without full re-render
+      this.listEl.querySelectorAll('.cdd-option').forEach(el => {
+        const isSel = el.getAttribute('data-v') === this.sel.value;
+        el.classList.toggle('cdd-sel', isSel);
+        el.setAttribute('aria-selected', String(isSel));
+      });
+    }
+
+    _getLabelFor(val) {
+      const bn  = _isBn();
+      const opt = this.opts.find(o => o.value === val);
+      if (!opt) return val || '';
+      return bn ? opt.bnLabel : opt.enLabel;
+    }
+
+    /* ── Open / close ── */
+    open() {
+      _closeAll(this);
+      this.panel.hidden = false;
+      this.btn.setAttribute('aria-expanded', 'true');
+      this.btn.classList.add('cdd-trigger--open');
+      this.searchEl.value = '';
+      this._renderList('');
+      // Scroll selected item into view
+      const selEl = this.listEl.querySelector('.cdd-sel');
+      if (selEl) requestAnimationFrame(() => selEl.scrollIntoView({ block: 'nearest' }));
+      // Focus the search box
+      // requestAnimationFrame(() => this.searchEl.focus()); 
+  }  
+
+    close() {
+      if (this.panel.hidden) return;
+      this.panel.hidden = true;
+      this.btn.setAttribute('aria-expanded', 'false');
+      this.btn.classList.remove('cdd-trigger--open');
+    }
+
+    /* ── Keyboard focus helpers ── */
+    _setFocusIdx(idx) {
+      this._flat.forEach((el, i) => el.classList.toggle('cdd-focused', i === idx));
+      this._focusIdx = idx;
+    }
+
+    _moveFocus(dir) {
+      let i = this._focusIdx + dir;
+      if (i < 0) i = 0;
+      if (i >= this._flat.length) i = this._flat.length - 1;
+      this._setFocusIdx(i);
+      if (this._flat[i]) this._flat[i].scrollIntoView({ block: 'nearest' });
+    }
+
+    /* ── Rebuild (called after language change) ── */
+    rebuild() {
+      this._readOptions();
+      this._renderList(this.searchEl ? this.searchEl.value : '');
+      this._syncTrigger();
+      this._valSpan.textContent = this._getLabelFor(this.sel.value);
+    }
+
+    /* ── Sync display (called after programmatic .value = ... change) ── */
+    syncDisplay() {
+      this._renderList(this.searchEl ? this.searchEl.value : '');
+      this._syncTrigger();
+    }
+
+    /* ── Event wiring ── */
+    _attachEvents() {
+      // Toggle open/close on trigger click
+      this.btn.addEventListener('click', e => {
+        e.stopPropagation();
+        this.panel.hidden ? this.open() : this.close();
+      });
+
+      // Keyboard on trigger
+      this.btn.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ')  { e.preventDefault(); this.open(); }
+        if (e.key === 'ArrowDown') { e.preventDefault(); this.open(); setTimeout(() => this._moveFocus(1), 30); }
+        if (e.key === 'Escape')    { this.close(); }
+      });
+
+      // Live search
+      this.searchEl.addEventListener('input', () => this._renderList(this.searchEl.value));
+
+      // Keyboard within search
+      this.searchEl.addEventListener('keydown', e => {
+        if (e.key === 'Escape')    { e.preventDefault(); this.close(); this.btn.focus(); }
+        if (e.key === 'ArrowDown') { e.preventDefault(); this._moveFocus(1); }
+        if (e.key === 'ArrowUp')   { e.preventDefault(); this._moveFocus(-1); }
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (this._focusIdx >= 0 && this._flat[this._focusIdx]) {
+            this._pick(this._flat[this._focusIdx].getAttribute('data-v'));
+          } else if (this._flat.length === 1) {
+            // Auto-select when only one result remains
+            this._pick(this._flat[0].getAttribute('data-v'));
+          }
+        }
+        if (e.key === 'Tab') { this.close(); }
+      });
+
+      // Prevent panel clicks from closing the dropdown
+      this.panel.addEventListener('click', e => e.stopPropagation());
+    }
+  }
+
+  /* ── Public API (exposed on window) ── */
+
+  // Initialize: wraps every select[id] on the page
+  window.initCustomDropdowns = function () {
+    document.querySelectorAll('select[id]').forEach(sel => {
+      if (!_cddMap.has(sel.id)) {
+        _cddMap.set(sel.id, new CustomDropdown(sel));
+      }
+    });
+  };
+
+  // Call after programmatically setting a select's .value
+  window.syncDropdownDisplay = function (id) {
+    const inst = _cddMap.get(id);
+    if (inst) inst.syncDisplay();
+  };
+
+  // Call after language change to rebuild all dropdown lists
+  window.rebuildAllDropdowns = function () {
+    _cddMap.forEach(inst => inst.rebuild());
+  };
+
+  // Expose map for debugging
+  window._cddMap = _cddMap;
+
+})();
+
+</script>
+</body>
+</html>
